@@ -1,0 +1,42 @@
+Coloca aquí tus propios archivos PDF (libros de dominio público,
+material propio, o libros con licencia digital legítima).
+
+El libro "Estructuras de Datos en C++" (id 4 en js/books.js) ya está
+configurado para buscar el archivo:
+
+    pdfs/estructuras-de-datos-en-cpp.pdf
+
+Copia allí el PDF que tú tengas derecho a usar, con ese nombre exacto,
+y el botón "Leer libro digital" lo abrirá automáticamente en el visor.
+
+Para activar otros libros, agrega el campo "digitalUrl" en su objeto
+dentro de js/books.js, por ejemplo:
+    digitalUrl: "pdfs/mi-otro-libro.pdf"
+
+
+============================================================
+ SOBRE EL VISOR ANIMADO (efecto de libro real)
+============================================================
+El visor intenta mostrar el PDF con animación de paso de página,
+en este orden:
+
+  1. Si el libro tiene sus páginas pre-renderizadas como imágenes
+     (registradas en js/pdf-libros-precargados.js) → las usa. Esto
+     funciona SIEMPRE, incluso abriendo el sitio con doble clic
+     (sin servidor). El libro de ejemplo ya viene así configurado.
+
+  2. Si no, intenta leer el PDF directamente en el navegador.
+     Esto SOLO funciona si el sitio está publicado en un servidor
+     web real (http/https) — los navegadores bloquean por seguridad
+     la lectura de archivos locales al abrir el sitio con file://.
+
+  3. Si nada de lo anterior funciona, se muestra el PDF de forma
+     normal (como el visor de PDF integrado del navegador), sin
+     animación, para que el libro nunca deje de poder leerse.
+
+Si quieres que un libro nuevo funcione con animación SIN necesidad
+de servidor (igual que el de ejemplo), dile a Claude que convierta
+ese PDF a imágenes y lo registre en js/pdf-libros-precargados.js.
+Si en cambio vas a publicar el sitio en un servidor real (lo normal
+para un sitio institucional), no necesitas hacer nada extra: el
+punto 2 se encargará automáticamente.
