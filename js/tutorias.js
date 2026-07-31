@@ -1,51 +1,55 @@
-(function(){
+(function () {
+  "use strict";
 
+  var ALL_DAYS = "todos";
   var searchInput = document.getElementById("tutSearch");
   var dayFilter = document.getElementById("tutDayFilter");
   var grid = document.getElementById("tutGrid");
   var emptyState = document.getElementById("tutEmpty");
 
-  if(!grid || !dayFilter) return;
+  if (!grid || !dayFilter) return;
 
   var cards = grid.querySelectorAll(".tut-card");
-  var dayChips = dayFilter.querySelectorAll(".chip");
-  var activeDay = "todos";
+  var activeDay = ALL_DAYS;
 
-  function normalizar(texto){
-    return texto
+  function normalizeText(text) {
+    return String(text || "")
       .toLowerCase()
       .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, ""); // quita tildes para que la búsqueda sea flexible
+      .replace(/[\u0300-\u036f]/g, "");
   }
 
-  function aplicarFiltros(){
-    var consulta = normalizar(searchInput ? searchInput.value.trim() : "");
-    var visibles = 0;
-
-    Array.prototype.forEach.call(cards, function(card){
-      var coincideDia = activeDay === "todos" || card.getAttribute("data-day") === activeDay;
-      var coincideTexto = !consulta || normalizar(card.textContent).indexOf(consulta) !== -1;
-      var mostrar = coincideDia && coincideTexto;
-      card.style.display = mostrar ? "" : "none";
-      if(mostrar) visibles++;
-    });
-
-    if(emptyState){
-      emptyState.classList.toggle("show", visibles === 0);
-    }
+  function cardMatchesFilters(card, query) {
+    var matchesDay = activeDay === ALL_DAYS || card.getAttribute("data-day") === activeDay;
+    var matchesText = !query || normalizeText(card.textContent).indexOf(query) !== -1;
+    return matchesDay && matchesText;
   }
 
-  Array.prototype.forEach.call(dayChips, function(chip){
-    chip.addEventListener("click", function(){
-      Array.prototype.forEach.call(dayChips, function(c){ c.classList.remove("active"); });
-      chip.classList.add("active");
-      activeDay = chip.getAttribute("data-day");
-      aplicarFiltros();
+  function applyFilters() {
+    var query = normalizeText(searchInput ? searchInput.value.trim() : "");
+    var visibleCount = 0;
+
+    Array.prototype.forEach.call(cards, function (card) {
+      var isVisible = cardMatchesFilters(card, query);
+      card.style.display = isVisible ? "" : "none";
+      if (isVisible) visibleCount += 1;
     });
+
+    if (emptyState) emptyState.classList.toggle("show", visibleCount === 0);
+  }
+
+  function selectDay(chip) {
+    Array.prototype.forEach.call(dayFilter.querySelectorAll(".chip"), function (item) {
+      item.classList.toggle("active", item === chip);
+    });
+    activeDay = chip.getAttribute("data-day");
+    applyFilters();
+  }
+
+  dayFilter.addEventListener("click", function (event) {
+    var chip = event.target.closest("[data-day]");
+    if (chip) selectDay(chip);
   });
 
-  if(searchInput){
-    searchInput.addEventListener("input", aplicarFiltros);
-  }
-
+  if (searchInput) searchInput.addEventListener("input", applyFilters);
 })();

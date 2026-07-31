@@ -1,6 +1,6 @@
 "use strict";
 
-var CACHE_VERSION = "biblioteca-unitropico-v10-interfaz-lector";
+var CACHE_VERSION = "biblioteca-unitropico-v13-circulation";
 var STATIC_CACHE = CACHE_VERSION + "-static";
 var PAGES_CACHE = CACHE_VERSION + "-paginas";
 
@@ -8,7 +8,10 @@ var STATIC_ASSETS = [
   "./",
   "./index.html",
   "./css/styles.css",
+  "./js/library-storage.js",
+  "./js/digital-books.js",
   "./js/books.js",
+  "./js/library-circulation.js",
   "./js/script.js",
   "./js/tutorias.js",
   "./js/pdf-libros-precargados.js",

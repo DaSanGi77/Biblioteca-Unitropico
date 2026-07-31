@@ -3,6 +3,7 @@
 
   var pdfLib = window.pdfjsLib || window["pdfjs-dist/build/pdf"];
   var PageFlipLib = window.St && window.St.PageFlip;
+  var storage = window.LibraryStorage;
 
   if (pdfLib && pdfLib.GlobalWorkerOptions) {
     pdfLib.GlobalWorkerOptions.workerSrc =
@@ -35,12 +36,11 @@
   var BATCH_SIZE = 4; // páginas por lote en la carga de fondo
   var BATCH_DELAY = 45; // ms de pausa entre lotes (para no congelar la interfaz)
 
-  var WEBP_SUPPORT_KEY = "bu_webp_support_v1";
+  var WEBP_SUPPORT_KEY = storage.keys.webpSupport;
   var webpSupportCache = null;
   function detectWebpSupport(cb) {
     if (webpSupportCache !== null) { cb(webpSupportCache); return; }
-    var stored = null;
-    try { stored = localStorage.getItem(WEBP_SUPPORT_KEY); } catch (e) { /* modo privado o file:// */ }
+    var stored = storage.readText(WEBP_SUPPORT_KEY, null);
     if (stored === "1" || stored === "0") {
       webpSupportCache = stored === "1";
       cb(webpSupportCache);
@@ -49,37 +49,35 @@
     var img = new Image();
     img.onload = function () {
       webpSupportCache = img.width > 0 && img.height > 0;
-      try { localStorage.setItem(WEBP_SUPPORT_KEY, webpSupportCache ? "1" : "0"); } catch (e) { /* no-op */ }
+      storage.writeText(WEBP_SUPPORT_KEY, webpSupportCache ? "1" : "0");
       cb(webpSupportCache);
     };
     img.onerror = function () {
       webpSupportCache = false;
-      try { localStorage.setItem(WEBP_SUPPORT_KEY, "0"); } catch (e) { /* no-op */ }
+      storage.writeText(WEBP_SUPPORT_KEY, "0");
       cb(false);
     };
     img.src = "data:image/webp;base64,UklGRiIAAABXRUJQVlA4IBYAAAAwAQCdASoBAAEADsD+JaQAA3AAAAAA";
   }
 
-  function elegirExtension(manifest, webpOk) {
-    var lista = manifest.formatos && manifest.formatos.length ? manifest.formatos : [manifest.extension || ".jpg"];
-    for (var i = 0; i < lista.length; i++) {
-      if (lista[i] === ".webp" && !webpOk) continue;
-      return lista[i];
+  function choosePageExtension(manifest, webpSupported) {
+    var formats = manifest.formatos && manifest.formatos.length ? manifest.formatos : [manifest.extension || ".jpg"];
+    for (var i = 0; i < formats.length; i++) {
+      if (formats[i] === ".webp" && !webpSupported) continue;
+      return formats[i];
     }
     return manifest.extension || ".jpg";
   }
 
-  var RESUME_KEY_PREFIX = "bu_resume_";
+  var RESUME_KEY_PREFIX = storage.prefixes.readerResume;
   function resumeKey(url) { return RESUME_KEY_PREFIX + url; }
-  function guardarPaginaLeida(url, idx) {
-    try { localStorage.setItem(resumeKey(url), String(idx)); } catch (e) { /* no-op */ }
+  function saveLastReadPage(url, pageIndex) {
+    storage.writeText(resumeKey(url), pageIndex);
   }
-  function leerPaginaGuardada(url, numPages) {
-    var raw = null;
-    try { raw = localStorage.getItem(resumeKey(url)); } catch (e) { return 0; }
-    var idx = parseInt(raw, 10);
-    if (isNaN(idx) || idx < 0 || idx >= numPages) return 0;
-    return idx;
+  function getSavedPageIndex(url, pageCount) {
+    var pageIndex = parseInt(storage.readText(resumeKey(url), ""), 10);
+    if (isNaN(pageIndex) || pageIndex < 0 || pageIndex >= pageCount) return 0;
+    return pageIndex;
   }
 
   var toastEl = document.getElementById("toast");
@@ -342,7 +340,7 @@
       filled[i] = false;
     }
 
-    var startIndex = leerPaginaGuardada(url, numPages);
+    var startIndex = getSavedPageIndex(url, numPages);
     fillManifestWindow(manifest, images, filled, startIndex, numPages, null);
 
     initFlip(images, size, numPages, mySession);
@@ -361,7 +359,7 @@
     flip.on("flip", function (e) {
       if (mySession !== session || !flip) return;
       fillManifestWindow(manifest, images, filled, e.data, numPages, swapPageImage);
-      guardarPaginaLeida(url, e.data);
+      saveLastReadPage(url, e.data);
     });
   }
 
@@ -441,7 +439,7 @@
     if (manifest && PageFlipLib) {
       detectWebpSupport(function (webpOk) {
         if (mySession !== session) return;
-        manifest._extResuelta = elegirExtension(manifest, webpOk);
+        manifest._extResuelta = choosePageExtension(manifest, webpOk);
         openFromPrerendered(manifest, mySession, url);
       });
       return;

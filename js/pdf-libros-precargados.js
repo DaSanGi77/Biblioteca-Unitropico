@@ -1,12 +1,16 @@
 window.LIBROS_PRECARGADOS = window.LIBROS_PRECARGADOS || {};
 
-window.LIBROS_PRECARGADOS["pdfs/estructuras-de-datos-en-cpp.pdf"] = {
-  carpeta: "pdfs/estructuras-de-datos-en-cpp-paginas/",
-  prefijo: "pagina-",
-  formatos: [".webp", ".jpg"],
-  extension: ".jpg", // respaldo por compatibilidad con versiones anteriores del visor
-  digitos: 3,        // pagina-001.jpg, pagina-002.jpg, ...
-  totalPaginas: 640,
-  ancho: 938,         // dimensiones de referencia (para calcular la proporción del libro)
-  alto: 1235
-};
+(window.DIGITAL_BOOKS || []).forEach(function (digitalBook) {
+  if (!digitalBook.file || !digitalBook.pages) return;
+
+  window.LIBROS_PRECARGADOS[digitalBook.file] = {
+    carpeta: digitalBook.pages.folder,
+    prefijo: digitalBook.pages.prefix || "pagina-",
+    formatos: digitalBook.pages.formats || [".webp", ".jpg"],
+    extension: digitalBook.pages.extension || ".jpg",
+    digitos: digitalBook.pages.digits || 3,
+    totalPaginas: digitalBook.pages.total,
+    ancho: digitalBook.pages.width,
+    alto: digitalBook.pages.height
+  };
+});

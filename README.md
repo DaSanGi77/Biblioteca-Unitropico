@@ -1,52 +1,89 @@
 # Biblioteca Unitropico
 
-Sitio web académico desarrollado con **HTML, CSS y JavaScript**. No utiliza backend ni base de datos.
+Experiencia web académica para explorar el catálogo, leer copias digitales y demostrar el ciclo completo de circulación de una biblioteca universitaria. Está construida con **HTML, CSS y JavaScript**, sin backend ni base de datos.
 
-## Funcionalidades actuales
+## Qué incluye
 
-- Catálogo organizado por facultad, programa y área.
-- Buscador por título, autor, código, ISBN, programa o asignatura.
-- Ficha bibliográfica con disponibilidad y ubicación física.
-- Reserva simulada de copias dentro de la sesión actual.
-- Formulario de sugerencias simulado.
-- Lector digital tipo libro con páginas animadas.
-- Libro precargado en imágenes para funcionar al abrir `index.html` directamente.
-- Diseño adaptable a computadores, tabletas y celulares.
+- Catálogo ampliado a **64 títulos** en las cuatro colecciones académicas.
+- Búsqueda por título, autor, código, ISBN, programa o área.
+- Disponibilidad y métricas calculadas desde los registros que carga la página.
+- Flujo demostrativo de solicitud, aprobación, entrega, devolución y confirmación.
+- Perfiles locales de estudiante y administrativo para recorrer ambos lados del proceso.
+- Panel administrativo con solicitudes pendientes, préstamos activos, devoluciones y vencimientos.
+- Favoritos, historial, tema, respaldo local y progreso de lectura.
+- Lector digital animado con páginas precargadas y alternativa PDF.js.
+- Alta simplificada de libros digitales desde un único archivo de configuración.
+- Diseño adaptable, modo oscuro, navegación por teclado y movimiento reducido.
+- Identidad visual basada en los colores dominantes del logotipo: verde `#015C57` y dorado `#B5A260`.
 
-## Estructura
+## Importante: alcance de esta versión
+
+Los perfiles y movimientos de circulación son una **demostración local**, no cuentas reales. Se guardan en `localStorage`, por lo que:
+
+- solo existen en el navegador y dispositivo actuales;
+- no se sincronizan con otras personas;
+- cualquier usuario puede cambiar de perfil;
+- no existe autenticación segura, auditoría institucional ni control de concurrencia;
+- los datos pueden perderse al borrar el almacenamiento del navegador.
+
+Para convertirla en un sistema institucional se necesita una API, base de datos, autenticación y autorización en el servidor. La propuesta está detallada en [Arquitectura y paso a producción](docs/ARQUITECTURA-Y-PRODUCCION.md).
+
+## Datos del catálogo
+
+Las cuatro cifras de portada se derivan automáticamente de `books.js`:
+
+- títulos catalogados;
+- suma de copias físicas;
+- suma de copias disponibles;
+- títulos con copia digital.
+
+No se muestran usuarios activos ni cifras institucionales inventadas. Los 24 registros añadidos sirven como semilla demostrativa y tienen el ISBN y la edición marcados como pendientes de validación; antes de publicar deben contrastarse con el inventario real o importarse desde el sistema bibliotecario.
+
+## Archivos principales
 
 ```text
 Biblioteca-Unitropico/
 ├── index.html
-├── css/
-│   └── styles.css
+├── css/styles.css
 ├── js/
 │   ├── books.js
+│   ├── digital-books.js
+│   ├── library-circulation.js
+│   ├── library-storage.js
 │   ├── pdf-book-viewer.js
 │   ├── pdf-libros-precargados.js
+│   ├── tutorias.js
 │   └── script.js
+├── docs/
+│   ├── AGREGAR-LIBROS-DIGITALES.md
+│   ├── ARQUITECTURA-Y-PRODUCCION.md
+│   └── CAMBIOS-IMPLEMENTADOS.md
 ├── img/
 ├── pdfs/
-│   ├── LEEME.txt
-│   └── estructuras-de-datos-en-cpp-paginas/
-└── README.md
+├── tests/
+└── sw.js
 ```
 
 ## Cómo ejecutar
 
-Abre `index.html` en un navegador moderno. El libro que ya tiene páginas precargadas puede leerse sin instalar programas ni iniciar un servidor.
+Abre `index.html` en un navegador moderno. El libro con páginas precargadas puede leerse incluso al abrir el archivo directamente.
 
-Para que PDF.js procese otros archivos PDF directamente, el proyecto deberá abrirse mediante un servidor local o publicarse en un sitio web. Si se abre con doble clic, el navegador puede bloquear esa lectura y utilizará el visor alternativo.
+Para que PDF.js procese nuevos PDF sin páginas precargadas, publica el proyecto o sírvelo desde un servidor local. Los navegadores suelen bloquear esa operación cuando la página se abre con doble clic.
+
+## Verificación para desarrollo
+
+El sitio no necesita Node.js para funcionar. Si modificas el código, ejecuta:
+
+```bash
+node --test tests/catalog-data.test.js tests/library-storage.test.js tests/library-circulation.test.js
+```
+
+## Guías
+
+- [Resumen completo de cambios](docs/CAMBIOS-IMPLEMENTADOS.md)
+- [Agregar un libro digital](docs/AGREGAR-LIBROS-DIGITALES.md)
+- [Límites actuales y arquitectura recomendada](docs/ARQUITECTURA-Y-PRODUCCION.md)
 
 ## Dependencias externas
 
-El lector carga desde internet:
-
-- PDF.js 3.11.174.
-- PageFlip 2.0.7.
-
-Por esta razón, algunas funciones del lector requieren conexión a internet, aunque las páginas precargadas continúan disponibles localmente.
-
-## Importante
-
-Las reservas, sugerencias, cifras del catálogo y usuarios activos son demostraciones realizadas con JavaScript. Al no existir backend ni base de datos, los cambios no se comparten con otros usuarios y se reinician al recargar la página.
+El lector usa PDF.js 3.11.174 y PageFlip 2.0.7. Las páginas ya precargadas continúan disponibles localmente; el procesamiento dinámico de PDF puede requerir conexión y un servidor web.
