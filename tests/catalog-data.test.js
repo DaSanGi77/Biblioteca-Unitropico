@@ -34,6 +34,11 @@ test("catalog identifiers are unique", function () {
   assert.equal(new Set(programIds).size, programIds.length);
 });
 
+test("category icons use the shared vector icon system", function () {
+  const iconNames = categories.map(function (category) { return category.icon; });
+  assert.deepEqual(iconNames.sort(), ["business", "engineering", "health", "humanities"]);
+});
+
 test("the expanded catalog has at least sixty titles and covers every collection", function () {
   assert.ok(books.length >= 60);
   categories.forEach(function (category) {

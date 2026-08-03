@@ -3795,3 +3795,79 @@ html[data-theme="dark"] .stats-source{color:#afc0b7;}
   .admin-movement{grid-template-columns:1fr;}
   .admin-movement-actions{justify-content:flex-start;}
 }
+
+/* ============ Ajustes de contraste e iconografía ============ */
+.hero-search button{
+  background:#015C57;
+  color:#FFFFFF;
+  text-shadow:0 1px 1px rgba(0,0,0,.16);
+}
+.hero-search button:hover{
+  background:#014843;
+  color:#FFFFFF;
+}
+html[data-theme="dark"] .hero-search button,
+html[data-theme="dark"] .hero-search button:hover{
+  color:#FFFFFF;
+}
+
+.site-footer .social-row a{
+  width:42px;
+  height:42px;
+  border-color:rgba(247,243,229,.48);
+  background:rgba(247,243,229,.07);
+  color:#F7F3E5;
+  transition:transform .2s ease,background .2s ease,border-color .2s ease,color .2s ease;
+}
+.site-footer .social-row a:hover{
+  transform:translateY(-3px);
+  border-color:#B5A260;
+  background:#B5A260;
+  color:#014843;
+}
+.site-footer .social-row svg{
+  width:19px;
+  height:19px;
+  color:inherit;
+  stroke:currentColor;
+}
+html[data-theme="dark"] .site-footer .social-row a{
+  border-color:rgba(247,243,229,.5);
+  background:rgba(247,243,229,.08);
+  color:#F7F3E5;
+}
+html[data-theme="dark"] .site-footer .social-row a:hover{
+  border-color:#B5A260;
+  background:#B5A260;
+  color:#014843;
+}
+
+.category-icon{
+  display:inline-grid;
+  place-items:center;
+  width:58px;
+  height:58px;
+  margin:0 0 18px;
+  border:1px solid color-mix(in srgb,var(--category-accent) 34%,transparent);
+  border-radius:18px;
+  background:color-mix(in srgb,var(--category-accent) 13%,var(--hueso));
+  color:var(--category-accent);
+  font-size:0;
+  box-shadow:0 12px 28px color-mix(in srgb,var(--category-accent) 18%,transparent);
+}
+.category-icon svg{width:29px;height:29px;}
+.category-card:hover .category-icon{transform:translateY(-3px) rotate(-4deg) scale(1.05);}
+.catalog-panel-head h3{display:flex;align-items:center;gap:11px;}
+.category-title-icon{
+  width:38px;
+  height:38px;
+  margin:0;
+  border-radius:12px;
+  box-shadow:none;
+}
+.category-title-icon svg{width:21px;height:21px;}
+html[data-theme="dark"] .category-icon{
+  border-color:color-mix(in srgb,var(--category-accent) 54%,#F7F3E5);
+  background:color-mix(in srgb,var(--category-accent) 24%,#172620);
+  color:#F7F3E5;
+}

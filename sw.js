@@ -1,6 +1,6 @@
 "use strict";
 
-var CACHE_VERSION = "biblioteca-unitropico-v13-circulation";
+var CACHE_VERSION = "biblioteca-unitropico-v14-visual-fixes";
 var STATIC_CACHE = CACHE_VERSION + "-static";
 var PAGES_CACHE = CACHE_VERSION + "-paginas";
 

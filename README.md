@@ -15,6 +15,8 @@ Experiencia web académica para explorar el catálogo, leer copias digitales y d
 - Alta simplificada de libros digitales desde un único archivo de configuración.
 - Diseño adaptable, modo oscuro, navegación por teclado y movimiento reducido.
 - Identidad visual basada en los colores dominantes del logotipo: verde `#015C57` y dorado `#B5A260`.
+- Enlaces accesibles a las seis redes sociales publicadas por Unitropico: Facebook, Instagram, X, YouTube, LinkedIn y TikTok.
+- Iconografía vectorial unificada para las colecciones académicas y contrastes verificados en los modos claro y oscuro.
 
 ## Importante: alcance de esta versión
 
@@ -75,7 +77,7 @@ Para que PDF.js procese nuevos PDF sin páginas precargadas, publica el proyecto
 El sitio no necesita Node.js para funcionar. Si modificas el código, ejecuta:
 
 ```bash
-node --test tests/catalog-data.test.js tests/library-storage.test.js tests/library-circulation.test.js
+node --test tests/catalog-data.test.js tests/library-storage.test.js tests/library-circulation.test.js tests/ui-contracts.test.js
 ```
 
 ## Guías

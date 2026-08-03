@@ -2,7 +2,7 @@ const categories = [
   {
     id: "ingenierias",
     label: "Ingenierías",
-    icon: "🖥️",
+    icon: "engineering",
     description: "Programas de ingeniería, tecnología, producción, territorio y recursos energéticos.",
     accent: "#015C57",
     programs: [
@@ -16,7 +16,7 @@ const categories = [
   {
     id: "salud-biologicas",
     label: "Ciencias de la Salud y Biológicas",
-    icon: "🧬",
+    icon: "health",
     description: "Colección para veterinaria, zootecnia, biología ambiental y conservación.",
     accent: "#4F8A7B",
     programs: [
@@ -27,7 +27,7 @@ const categories = [
   {
     id: "administrativas-economicas",
     label: "Ciencias Administrativas y Económicas",
-    icon: "💼",
+    icon: "business",
     description: "Administración, negocios internacionales, contaduría pública y economía.",
     accent: "#B5A260",
     programs: [
@@ -40,7 +40,7 @@ const categories = [
   {
     id: "humanidades-juridicas",
     label: "Humanidades y Ciencias Jurídicas",
-    icon: "⚖️",
+    icon: "humanities",
     description: "Derecho, arquitectura, territorio, ciudad y formación humanística.",
     accent: "#004743",
     programs: [

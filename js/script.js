@@ -199,6 +199,29 @@
       : '<span class="status-dot prestado">Prestado</span>';
   }
 
+  var CATEGORY_ICON_PATHS = Object.freeze({
+    engineering: '' +
+      '<circle cx="12" cy="12" r="3"></circle>' +
+      '<path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.83 2.83-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 .6 1.7 1.7 0 0 0-.4 1.1V21H9.6v-.09A1.7 1.7 0 0 0 8.55 19.4a1.7 1.7 0 0 0-1.88.34l-.06.06-2.83-2.83.06-.06A1.7 1.7 0 0 0 4.18 15a1.7 1.7 0 0 0-.6-1 1.7 1.7 0 0 0-1.1-.4H2.4V9.6h.09A1.7 1.7 0 0 0 4 8.55a1.7 1.7 0 0 0-.34-1.88l-.06-.06 2.83-2.83.06.06A1.7 1.7 0 0 0 8.4 4.18a1.7 1.7 0 0 0 1-.6 1.7 1.7 0 0 0 .4-1.1V2.4h4v.09A1.7 1.7 0 0 0 14.85 4a1.7 1.7 0 0 0 1.88-.34l.06-.06 2.83 2.83-.06.06A1.7 1.7 0 0 0 19.82 8.4a1.7 1.7 0 0 0 .6 1 1.7 1.7 0 0 0 1.1.4h.09v4h-.09A1.7 1.7 0 0 0 20 14.85a1.7 1.7 0 0 0-.6.15Z"></path>',
+    health: '' +
+      '<path d="M7 3c5 3 5 15 10 18"></path>' +
+      '<path d="M17 3C12 6 12 18 7 21"></path>' +
+      '<path d="M8.5 6h7M7.5 10h9M7.5 14h9M8.5 18h7"></path>',
+    business: '' +
+      '<rect x="3" y="7" width="18" height="13" rx="2"></rect>' +
+      '<path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18M10 12v2h4v-2"></path>',
+    humanities: '' +
+      '<path d="M12 3v18M5 6h14M7 6l-4 7h8L7 6ZM17 6l-4 7h8l-4-7ZM8 21h8"></path>'
+  });
+
+  function categoryIconMarkup(iconName, modifierClass){
+    var paths = CATEGORY_ICON_PATHS[iconName] || CATEGORY_ICON_PATHS.engineering;
+    var className = "category-icon" + (modifierClass ? " " + modifierClass : "");
+    return '<span class="'+className+'" aria-hidden="true">' +
+      '<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24" focusable="false">'+paths+'</svg>' +
+    '</span>';
+  }
+
   function renderCategories(){
     categoryGrid.innerHTML = categories.map(function(category){
       var programPreview = category.programs.map(function(program){
@@ -208,7 +231,7 @@
       return '' +
         '<button class="category-card" type="button" data-category="'+category.id+'" style="--category-accent:'+category.accent+'">' +
           '<div>' +
-            '<div class="category-icon">'+category.icon+'</div>' +
+            categoryIconMarkup(category.icon) +
             '<h3>'+category.label+'</h3>' +
             '<p>'+category.description+'</p>' +
             '<div class="subcategory-preview">'+programPreview+'</div>' +
@@ -270,7 +293,8 @@
     catalogState.search = "";
     catalogSearch.value = "";
 
-    selectedCategoryTitle.textContent = category.icon + " " + category.label;
+    selectedCategoryTitle.style.setProperty("--category-accent", category.accent);
+    selectedCategoryTitle.innerHTML = categoryIconMarkup(category.icon, "category-title-icon") + '<span>'+category.label+'</span>';
     selectedCategoryDescription.textContent = category.description + " Selecciona un programa y luego un área para encontrar más rápido el libro físico.";
     categoryGrid.style.display = "none";
     catalogPanel.classList.add("show");
