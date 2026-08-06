@@ -39,7 +39,10 @@
   var WEBP_SUPPORT_KEY = storage.keys.webpSupport;
   var webpSupportCache = null;
   function detectWebpSupport(cb) {
-    if (webpSupportCache !== null) { cb(webpSupportCache); return; }
+    if (webpSupportCache !== null) {
+      cb(webpSupportCache);
+      return;
+    }
     var stored = storage.readText(WEBP_SUPPORT_KEY, null);
     if (stored === "1" || stored === "0") {
       webpSupportCache = stored === "1";
@@ -61,7 +64,10 @@
   }
 
   function choosePageExtension(manifest, webpSupported) {
-    var formats = manifest.formatos && manifest.formatos.length ? manifest.formatos : [manifest.extension || ".jpg"];
+    var formats =
+      manifest.formatos && manifest.formatos.length
+        ? manifest.formatos
+        : [manifest.extension || ".jpg"];
     for (var i = 0; i < formats.length; i++) {
       if (formats[i] === ".webp" && !webpSupported) continue;
       return formats[i];
@@ -70,7 +76,9 @@
   }
 
   var RESUME_KEY_PREFIX = storage.prefixes.readerResume;
-  function resumeKey(url) { return RESUME_KEY_PREFIX + url; }
+  function resumeKey(url) {
+    return RESUME_KEY_PREFIX + url;
+  }
   function saveLastReadPage(url, pageIndex) {
     storage.writeText(resumeKey(url), pageIndex);
   }
@@ -87,7 +95,9 @@
     toastEl.textContent = msg;
     toastEl.classList.add("show");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 3200);
+    toastTimer = setTimeout(function () {
+      toastEl.classList.remove("show");
+    }, 3200);
   }
 
   var placeholderCache = {};
@@ -95,9 +105,17 @@
     var key = w + "x" + h;
     if (placeholderCache[key]) return placeholderCache[key];
     var svg =
-      '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '">' +
+      '<svg xmlns="http://www.w3.org/2000/svg" width="' +
+      w +
+      '" height="' +
+      h +
+      '">' +
       '<rect width="100%" height="100%" fill="#FFFDF8"/>' +
-      '<rect x="1" y="1" width="' + (w - 2) + '" height="' + (h - 2) + '" fill="none" stroke="#E3DBC6" stroke-width="2"/>' +
+      '<rect x="1" y="1" width="' +
+      (w - 2) +
+      '" height="' +
+      (h - 2) +
+      '" fill="none" stroke="#E3DBC6" stroke-width="2"/>' +
       "</svg>";
     var uri = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
     placeholderCache[key] = uri;
@@ -111,10 +129,14 @@
       var page = collection && collection.getPage ? collection.getPage(pageIndex) : null;
       if (page && page.image) {
         page.isLoad = false;
-        page.image.onload = function () { page.isLoad = true; };
+        page.image.onload = function () {
+          page.isLoad = true;
+        };
         page.image.src = url;
       }
-    } catch (e) { /* la página puede no existir todavía; se ignora */ }
+    } catch (e) {
+      /* la página puede no existir todavía; se ignora */
+    }
   }
 
   function setIndicator(idx, total) {
@@ -193,7 +215,7 @@
       w = h * ratio;
     }
     var size = { width: Math.max(160, Math.floor(w)), height: Math.max(220, Math.floor(h)) };
-    bookFrame.style.width = (size.width * 2) + "px";
+    bookFrame.style.width = size.width * 2 + "px";
     bookFrame.style.height = size.height + "px";
     return size;
   }
@@ -244,7 +266,7 @@
       usePortrait: true,
       maxShadowOpacity: 0.5,
       mobileScrollSupport: false,
-      useMouseEvents: true
+      useMouseEvents: true,
     });
 
     flip.loadFromImages(images);
@@ -258,13 +280,19 @@
     setIndicator(0, numPages);
     updateNavState(0, numPages);
 
-    prevBtn.onclick = function () { if (flip) flip.flipPrev(); };
-    nextBtn.onclick = function () { if (flip) flip.flipNext(); };
+    prevBtn.onclick = function () {
+      if (flip) flip.flipPrev();
+    };
+    nextBtn.onclick = function () {
+      if (flip) flip.flipNext();
+    };
   }
 
   function renderRestInBackground(pdf, images, rendered, numPages, scale, mySession) {
     var pending = [];
-    for (var i = 0; i < numPages; i++) { if (!rendered[i]) pending.push(i + 1); }
+    for (var i = 0; i < numPages; i++) {
+      if (!rendered[i]) pending.push(i + 1);
+    }
     if (!pending.length) return;
 
     function nextBatch() {
@@ -366,64 +394,68 @@
   function buildBook(pdf, mySession) {
     var numPages = pdf.numPages;
 
-    pdf.getPage(1).then(function (firstPage) {
-      if (mySession !== session) return;
+    pdf
+      .getPage(1)
+      .then(function (firstPage) {
+        if (mySession !== session) return;
 
-      var baseViewport = firstPage.getViewport({ scale: 1 });
-      var ratio = baseViewport.width / baseViewport.height;
-      currentRatio = ratio;
-      var scale = PAGE_TARGET_WIDTH / baseViewport.width;
-      var size = computeBookSize(ratio);
+        var baseViewport = firstPage.getViewport({ scale: 1 });
+        var ratio = baseViewport.width / baseViewport.height;
+        currentRatio = ratio;
+        var scale = PAGE_TARGET_WIDTH / baseViewport.width;
+        var size = computeBookSize(ratio);
 
-      var images = new Array(numPages);
-      var rendered = new Array(numPages);
-      for (var i = 0; i < numPages; i++) {
-        images[i] = placeholderImage(Math.round(size.width), Math.round(size.height));
-        rendered[i] = false;
-      }
+        var images = new Array(numPages);
+        var rendered = new Array(numPages);
+        for (var i = 0; i < numPages; i++) {
+          images[i] = placeholderImage(Math.round(size.width), Math.round(size.height));
+          rendered[i] = false;
+        }
 
-      var eagerCount = Math.min(EAGER_PAGES, numPages);
-      var eagerChain = Promise.resolve();
+        var eagerCount = Math.min(EAGER_PAGES, numPages);
+        var eagerChain = Promise.resolve();
 
-      var makeEagerStep = function (pageNum) {
-        return function () {
-          if (mySession !== session) return;
-          var pct = Math.round((pageNum / eagerCount) * 100);
-          loadingText.textContent = "Cargando página " + pageNum + " de " + numPages + "… (" + pct + "%)";
-          return getPageAndViewport(pdf, pageNum, scale).then(function (res) {
+        var makeEagerStep = function (pageNum) {
+          return function () {
             if (mySession !== session) return;
-            return renderPageToDataUrl(res.page, res.viewport).then(function (dataUrl) {
+            var pct = Math.round((pageNum / eagerCount) * 100);
+            loadingText.textContent =
+              "Cargando página " + pageNum + " de " + numPages + "… (" + pct + "%)";
+            return getPageAndViewport(pdf, pageNum, scale).then(function (res) {
               if (mySession !== session) return;
-              images[pageNum - 1] = dataUrl;
-              rendered[pageNum - 1] = true;
+              return renderPageToDataUrl(res.page, res.viewport).then(function (dataUrl) {
+                if (mySession !== session) return;
+                images[pageNum - 1] = dataUrl;
+                rendered[pageNum - 1] = true;
+              });
             });
-          });
+          };
         };
-      };
 
-      for (var p = 1; p <= eagerCount; p++) {
-        eagerChain = eagerChain.then(makeEagerStep(p));
-      }
+        for (var p = 1; p <= eagerCount; p++) {
+          eagerChain = eagerChain.then(makeEagerStep(p));
+        }
 
-      eagerChain
-        .then(function () {
-          if (mySession !== session) return;
-          initFlip(images, size, numPages, mySession);
-          currentGoto = { numPages: numPages };
-          loadingEl.classList.add("hidden");
-          bookFrame.classList.add("ready");
-          renderRestInBackground(pdf, images, rendered, numPages, scale, mySession);
-        })
-        .catch(function (err) {
-          console.error("No se pudo preparar el libro digital:", err);
-          if (mySession !== session) return;
-          useFallbackIframe(downloadLink.getAttribute("href"));
-        });
-    }).catch(function (err) {
-      console.error("No se pudo leer la primera página del PDF:", err);
-      if (mySession !== session) return;
-      useFallbackIframe(downloadLink.getAttribute("href"));
-    });
+        eagerChain
+          .then(function () {
+            if (mySession !== session) return;
+            initFlip(images, size, numPages, mySession);
+            currentGoto = { numPages: numPages };
+            loadingEl.classList.add("hidden");
+            bookFrame.classList.add("ready");
+            renderRestInBackground(pdf, images, rendered, numPages, scale, mySession);
+          })
+          .catch(function (err) {
+            console.error("No se pudo preparar el libro digital:", err);
+            if (mySession !== session) return;
+            useFallbackIframe(downloadLink.getAttribute("href"));
+          });
+      })
+      .catch(function (err) {
+        console.error("No se pudo leer la primera página del PDF:", err);
+        if (mySession !== session) return;
+        useFallbackIframe(downloadLink.getAttribute("href"));
+      });
   }
 
   window.openPdfViewer = function (url, title) {

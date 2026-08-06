@@ -8,11 +8,11 @@
     favorites: "utrp_favorites_v1",
     recent: "utrp_recent_v1",
     theme: "utrp_theme_v1",
-    webpSupport: "bu_webp_support_v1"
+    webpSupport: "bu_webp_support_v1",
   });
 
   var PREFIXES = Object.freeze({
-    readerResume: "bu_resume_"
+    readerResume: "bu_resume_",
   });
 
   var MANAGED_KEYS = Object.keys(KEYS).map(function (name) {
@@ -92,7 +92,7 @@
     return {
       version: 1,
       exportedAt: new Date().toISOString(),
-      items: items
+      items: items,
     };
   }
 
@@ -127,6 +127,6 @@
     remove: remove,
     exportData: exportData,
     importData: importData,
-    clear: clear
+    clear: clear,
   });
 })(window);

@@ -1,677 +1,1503 @@
-<!DOCTYPE html>
+<!doctype html>
 
 <html lang="es">
-<head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Biblioteca Unitropico · Catálogo y servicios</title>
-<meta content="Catálogo de libros físicos, disponibilidad y servicios de la Biblioteca de la Universidad Internacional del Trópico Americano - Unitropico, Yopal, Casanare." name="description"/>
-<link href="img/escudo-unitropico-transparente.png" rel="icon" type="image/png"/>
-<link href="css/styles.css" rel="stylesheet"/>
-<meta content="#1F4B3F" name="theme-color"/>
-<link crossorigin href="https://cdnjs.cloudflare.com" rel="preconnect"/>
-<meta content="light dark" name="color-scheme"/>
-<meta content="website" property="og:type"/>
-<meta content="Biblioteca Unitropico" property="og:site_name"/>
-<meta content="Biblioteca Unitropico · Catálogo, tutorías y servicios" property="og:title"/>
-<meta content="Consulta el catálogo físico, los horarios de tutorías por materia y los servicios de la Biblioteca de Unitropico en Yopal, Casanare." property="og:description"/>
-<meta content="es_CO" property="og:locale"/>
-<meta content="https://www.unitropico.edu.co/" property="og:url"/>
-<meta content="summary" name="twitter:card"/>
-<meta content="Biblioteca Unitropico · Catálogo, tutorías y servicios" name="twitter:title"/>
-<meta content="Consulta el catálogo físico, los horarios de tutorías por materia y los servicios de la Biblioteca de Unitropico." name="twitter:description"/>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Library",
-  "name": "Biblioteca Unitropico",
-  "description": "Biblioteca de la Universidad Internacional del Trópico Americano (Unitropico).",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Carrera 19 No. 39-40",
-    "addressLocality": "Yopal",
-    "addressRegion": "Casanare",
-    "addressCountry": "CO"
-  },
-  "telephone": "+57 601 9157005",
-  "email": "vur@unitropico.edu.co",
-  "openingHours": ["Mo-Fr 07:00-20:00", "Sa 08:00-13:00"]
-}
-</script>
-</head>
-<body>
-<div aria-hidden="true" class="reading-progress" id="readingProgress"><span></span></div>
-<div class="user-tools" aria-label="Herramientas personales">
-<button aria-controls="accountOverlay" class="account-btn" id="accountBtn" type="button" title="Cambiar perfil de demostración">
-<span aria-hidden="true" class="account-avatar">U</span>
-<span><small>Perfil demo</small><strong id="accountRoleLabel">Estudiante</strong></span>
-</button>
-<button aria-controls="misReservasPanel" aria-expanded="false" class="reservas-btn" id="misReservasBtn" type="button">
-<svg fill="none" height="18" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"></path></svg>
-<span>Mis préstamos</span>
-<span class="reservas-badge" id="misReservasCount">0</span>
-</button>
-<button aria-controls="adminPanel" aria-expanded="false" class="admin-access-btn" hidden id="adminAccessBtn" type="button">
-<span aria-hidden="true">▦</span><span>Gestión</span><span class="reservas-badge" id="adminPendingCount">0</span>
-</button>
-<button aria-controls="miBibliotecaPanel" aria-expanded="false" class="library-btn" id="miBibliotecaBtn" type="button" title="Mi biblioteca">
-<span aria-hidden="true">★</span><span>Mi biblioteca</span>
-</button>
-</div>
-<button aria-label="Cambiar tema" class="theme-toggle" id="themeToggle" title="Cambiar tema" type="button"><span aria-hidden="true">☾</span></button><div class="reservas-panel" id="misReservasPanel">
-<div class="reservas-panel-head">
-<div><small>Ciclo de circulación</small><h4>Mis préstamos</h4></div>
-<button aria-label="Cerrar panel de préstamos" id="misReservasClose" type="button">×</button>
-</div>
-<p class="reservas-empty" id="misReservasEmpty">Aún no tienes solicitudes o préstamos. Los movimientos de esta demostración quedan guardados solo en este navegador.</p>
-<ul class="reservas-list" id="misReservasList"></ul>
-</div><button aria-label="Volver arriba" class="back-to-top" id="backToTopBtn" type="button">
-<svg fill="none" stroke="currentColor" stroke-width="2.4" viewbox="0 0 24 24"><path d="M12 19V5"></path><path d="m5 12 7-7 7 7"></path></svg>
-</button>
-<div aria-live="polite" class="connection-status" id="connectionStatus" role="status">Modo sin conexión: las páginas visitadas seguirán disponibles.</div><a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
-<header class="site-header" id="siteHeader">
-<div class="header-inner">
-<a class="brand" href="#hero">
-<img class="brand-mark university-logo" src="img/escudo-unitropico-transparente.png" alt="Escudo de la Universidad Internacional del Trópico Americano"/>
-<span class="brand-text"><strong>Unitropico</strong><span>Biblioteca universitaria</span></span>
-</a>
-<nav class="main-nav" id="mainNav">
-<ul>
-<li><a href="#hero">Inicio</a></li>
-<li><a href="#catalogo">Catálogo</a></li>
-<li><a href="#copias-digitales">Copias digitales</a></li>
-<li><a href="#servicios">Servicios</a></li>
-<li><a href="#como-funciona">Cómo funciona</a></li>
-<li><a href="#tutorias">Tutorías</a></li>
-<li><a href="#horarios">Horarios</a></li>
-<li><a href="#contacto">Contacto</a></li>
-</ul>
-</nav>
-<a class="header-cta" href="#catalogo">
-<svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><circle cx="11" cy="11" r="7"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line></svg>
-      Consultar catálogo
-    </a>
-<button aria-controls="mainNav" aria-expanded="false" aria-label="Abrir menú" class="nav-toggle" id="navToggle" type="button">
-<svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><line x1="3" x2="21" y1="6" y2="6"></line><line x1="3" x2="21" y1="12" y2="12"></line><line x1="3" x2="21" y1="18" y2="18"></line></svg>
-</button>
-</div>
-</header>
-<main id="contenido-principal">
-
-<section class="hero" id="hero">
-<svg aria-hidden="true" class="hero-scene" preserveaspectratio="xMidYMax slice" viewbox="0 0 1200 520">
-<radialgradient cx="50%" cy="100%" id="sunGlow" r="60%">
-<stop offset="0%" stop-color="#DDD19E" stop-opacity="0.55"></stop>
-<stop offset="100%" stop-color="#DDD19E" stop-opacity="0"></stop>
-</radialgradient>
-<circle cx="600" cy="430" fill="url(#sunGlow)" r="260"></circle>
-<circle cx="600" cy="430" fill="#B5A260" opacity="0.85" r="92"></circle>
-<rect fill="#015C57" height="6" opacity="0.4" width="1200" x="0" y="430"></rect>
-<g fill="#015C57" opacity="0.55">
-<path d="M120 430 C118 360 128 330 110 300 C128 312 138 330 138 345 C150 322 172 312 188 312 C168 326 152 350 146 372 C160 358 182 352 198 354 C176 364 156 384 146 408 C140 416 130 424 126 430 Z"></path>
-</g>
-<g fill="#015C57" opacity="0.62">
-<path d="M300 430 C297 345 310 308 288 270 C310 285 322 308 322 326 C337 298 364 286 384 286 C360 303 341 332 333 360 C350 343 376 336 396 339 C370 351 346 376 333 405 C326 414 314 423 309 430 Z"></path>
-</g>
-<g fill="#015C57" opacity="0.7">
-<path d="M900 430 C896 332 912 288 884 244 C912 261 927 288 927 309 C946 276 978 262 1002 262 C972 282 949 316 939 350 C960 330 991 322 1015 326 C984 340 955 369 939 403 C931 414 916 423 910 430 Z"></path>
-</g>
-<g fill="#015C57" opacity="0.6">
-<path d="M1050 430 C1047 360 1058 330 1040 300 C1058 312 1068 330 1068 345 C1080 322 1102 312 1118 312 C1098 326 1082 350 1076 372 C1090 358 1112 352 1128 354 C1106 364 1086 384 1076 408 C1070 416 1060 424 1056 430 Z"></path>
-</g>
-<path d="M0 440 Q300 410 600 432 T1200 440 V520 H0 Z" fill="#014843"></path>
-<g fill="#015C57" opacity=".75">
-<path d="M200 200 q10 -8 20 0 q10 -8 20 0" fill="none" stroke="#015C57" stroke-width="2"></path>
-<path d="M880 160 q10 -8 20 0 q10 -8 20 0" fill="none" stroke="#015C57" stroke-width="2"></path>
-</g>
-</svg>
-<div class="hero-inner">
-<div class="hero-experience">
-<div class="hero-copy">
-<div aria-live="polite" class="hero-live" id="libraryLiveBadge" role="status">
-<span aria-hidden="true" class="hero-live-dot"></span>
-<span id="libraryLiveStatus">Consultando horario de hoy…</span>
-</div>
-<span class="eyebrow hero-eyebrow"><span aria-hidden="true">✦</span> Experiencia Biblioteca Unitropico</span>
-<h1>El conocimiento de la <em>Orinoquía</em>, en tus manos</h1>
-<p class="hero-sub">Explora <strong id="heroCatalogCount">el catálogo universitario</strong>, consulta su disponibilidad real en esta demostración y convierte cada búsqueda en el comienzo de una gran idea.</p>
-<div class="hero-search-wrap">
-<form class="hero-search" id="heroSearchForm" role="search">
-<svg fill="none" height="18" stroke="#5B5848" stroke-width="2" viewbox="0 0 24 24" width="18"><circle cx="11" cy="11" r="7"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line></svg>
-<input aria-autocomplete="list" aria-controls="heroSuggestions" aria-expanded="false" aria-label="Buscar en el catálogo" id="heroSearchInput" placeholder="¿Qué quieres descubrir hoy?" type="text"/>
-<button type="submit">Buscar</button>
-</form>
-<div aria-label="Sugerencias de búsqueda" class="search-suggestions" id="heroSuggestions" role="listbox"></div>
-</div>
-<p class="hero-search-hint"><kbd>Ctrl</kbd><span>+</span><kbd>K</kbd> para buscar desde cualquier lugar</p>
-<div aria-label="Explorar colecciones" class="hero-chips">
-<button data-quick="ingenierias" type="button">Ingenierías</button>
-<button data-quick="salud-biologicas" type="button">Salud y Biológicas</button>
-<button data-quick="administrativas-economicas" type="button">Administrativas y Económicas</button>
-<button data-quick="humanidades-juridicas" type="button">Humanidades y Jurídicas</button>
-</div>
-</div>
-<aside aria-labelledby="featuredBookTitle" class="hero-featured">
-<span class="hero-featured-kicker"><span aria-hidden="true">●</span> Lectura digital destacada</span>
-<div class="hero-featured-content">
-<div class="hero-book-cover">
-<span aria-hidden="true" class="hero-book-glow"></span>
-<img alt="Portada de Estructuras de Datos en C++" fetchpriority="high" src="pdfs/estructuras-de-datos-en-cpp-paginas/pagina-001.webp"/>
-</div>
-<div class="hero-featured-info">
-<span>Ingeniería de Sistemas</span>
-<h2 id="featuredBookTitle">Estructuras de Datos en C++</h2>
-<p>Luis Joyanes e Ignacio Zahonero · Disponible en línea</p>
-<div class="hero-featured-actions">
-<button id="heroFeaturedRead" type="button">Leer ahora <span aria-hidden="true">→</span></button>
-<button id="heroFeaturedDetails" type="button">Ver ficha</button>
-</div>
-</div>
-</div>
-</aside>
-</div>
-<a class="hero-scroll-cue" href="#experiencia" aria-label="Descubrir la experiencia de la biblioteca">
-<span>Descubre más</span><span aria-hidden="true">↓</span>
-</a>
-</div>
-</section>
-
-<section aria-label="Accesos destacados" class="experience-rail" id="experiencia">
-<div class="wrap experience-rail-grid">
-<a class="experience-rail-item" href="#catalogo">
-<span aria-hidden="true" class="experience-rail-icon">⌕</span>
-<span><small>Explora sin límites</small><strong>Catálogo por programas</strong></span>
-<span aria-hidden="true" class="experience-arrow">→</span>
-</a>
-<a class="experience-rail-item" href="#copias-digitales">
-<span aria-hidden="true" class="experience-rail-icon">◫</span>
-<span><small>Disponible ahora</small><strong>Lectura digital inmersiva</strong></span>
-<span aria-hidden="true" class="experience-arrow">→</span>
-</a>
-<a class="experience-rail-item" href="#tutorias">
-<span aria-hidden="true" class="experience-rail-icon">✦</span>
-<span><small>Tu agenda académica</small><strong id="todayTutoringSummary">Consulta las tutorías de hoy</strong></span>
-<span aria-hidden="true" class="experience-arrow">→</span>
-</a>
-</div>
-</section>
-
-<section class="stats">
-<div class="wrap">
-<div class="stats-grid">
-<div class="stat reveal"><div class="stat-num" data-count="0" id="catalogTitlesCount">0</div><div class="stat-label">Títulos catalogados</div></div>
-<div class="stat reveal"><div class="stat-num" data-count="0" id="physicalCopiesCount">0</div><div class="stat-label">Copias físicas registradas</div></div>
-<div class="stat reveal"><div class="stat-num" data-count="0" id="availableCopiesCount">0</div><div class="stat-label">Copias disponibles ahora</div></div>
-<div class="stat reveal"><div class="stat-num" data-count="0" id="digitalBooksCount">0</div><div class="stat-label">Títulos con copia digital</div></div>
-</div>
-<p class="stats-source">Datos calculados en tiempo real a partir del catálogo cargado en esta versión.</p>
-</div>
-</section>
-
-<section class="section section-alt" id="catalogo">
-<div class="wrap">
-<div class="section-head reveal">
-<span class="eyebrow">Colecciones por área académica</span>
-<h2>Elige una categoría</h2>
-<p>Navega por facultad, programa académico y área de conocimiento para consultar copias físicas disponibles.</p>
-</div>
-<div class="category-grid reveal" id="categoryGrid"></div>
-<div class="catalog-panel reveal" id="catalogPanel">
-<div class="catalog-panel-head">
-<div>
-<button class="back-btn" id="backToCategories" type="button">← Volver a categorías</button>
-<h3 id="selectedCategoryTitle">Categoría</h3>
-<p id="selectedCategoryDescription">Libros disponibles en esta colección.</p>
-</div>
-</div>
-<div class="navigation-step" id="programStep">
-<span>2</span>
-<strong>Selecciona un programa académico</strong>
-</div>
-<div class="subcategory-row" id="subcategoryRow"></div>
-<div class="navigation-step" id="areaStep">
-<span>3</span>
-<strong>Filtra por área o asignatura</strong>
-</div>
-<div class="area-row" id="areaRow"></div>
-<div class="catalog-controls">
-<div class="catalog-search" role="search">
-<svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line></svg>
-<input aria-label="Buscar libro" id="catalogSearch" placeholder="Título, autor o palabra clave…" type="text"/>
-<button aria-label="Limpiar búsqueda" class="search-clear" id="catalogSearchClear" title="Limpiar búsqueda" type="button">×</button>
-</div>
-<div aria-live="polite" class="catalog-result-summary" id="catalogResultSummary"></div>
-</div>
-<div class="catalog-grid" id="catalogGrid"></div>
-</div>
-<div class="catalog-empty" id="catalogEmpty">
-<svg fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line></svg>
-<p>No encontramos libros que coincidan con tu búsqueda.<br/>Prueba con otro título, autor o categoría.</p>
-<button class="empty-reset" id="emptyReset" type="button">Limpiar filtros</button>
-</div>
-</div>
-</section>
-
-<section class="section digital-copies-section" id="copias-digitales">
-<div class="wrap">
-<div class="section-head reveal">
-<span class="eyebrow">Biblioteca digital</span>
-<h2>Copias digitales</h2>
-<p>Consulta los libros que actualmente están disponibles para lectura en línea dentro de la Biblioteca Unitropico.</p>
-</div>
-<div class="digital-books-grid reveal" id="digitalBooksGrid" aria-live="polite"></div>
-<p class="digital-books-empty" id="digitalBooksEmpty" hidden>Por el momento no hay copias digitales disponibles.</p>
-</div>
-</section>
-
-<section class="section section-alt" id="servicios">
-<div class="wrap">
-<div class="section-head reveal">
-<span class="eyebrow">Lo que ofrecemos</span>
-<h2>Servicios bibliotecarios</h2>
-<p>Más que un préstamo de libros: acompañamiento completo a tu proceso académico.</p>
-</div>
-<div class="services-grid">
-<button class="service-card reveal" data-service="prestamo" type="button">
-<div class="service-icon"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"></path></svg></div>
-<h3>Préstamo a domicilio</h3>
-<p>Lleva los libros físicos a casa por 8 días hábiles, con la opción de renovarlos en línea.</p>
-<span class="service-more">Ver requisitos y condiciones</span>
-</button>
-<button class="service-card reveal" data-service="salas" type="button">
-<div class="service-icon"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></div>
-<h3>Salas de estudio grupal</h3>
-<p>Reserva un espacio para trabajar en equipo, con pizarra y conexión eléctrica incluida.</p>
-<span class="service-more">Consultar uso y capacidad</span>
-</button>
-<button class="service-card reveal" data-service="disponibilidad" type="button">
-<div class="service-icon"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="2" x2="22" y1="12" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z"></path></svg></div>
-<h3>Consulta de disponibilidad</h3>
-<p>Revisa si un libro físico está disponible, prestado y cuántas copias quedan en biblioteca.</p>
-<span class="service-more">Conocer los estados del catálogo</span>
-</button>
-<button class="service-card reveal" data-service="investigacion" type="button">
-<div class="service-icon"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg></div>
-<h3>Asesoría en investigación</h3>
-<p>Acompañamiento personalizado para construir tu marco teórico y buscar fuentes confiables.</p>
-<span class="service-more">Ver temas de asesoría</span>
-</button>
-<button class="service-card reveal" data-service="tutorias" type="button">
-<div class="service-icon"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><path d="M4 19h16"></path><path d="M6 17V8l6-4 6 4v9"></path><path d="M9 12h6"></path><path d="M12 9v6"></path></svg></div>
-<h3>Tutorías académicas</h3>
-<p>Consulta las áreas disponibles, los días de atención y los horarios de acompañamiento.</p>
-<span class="service-more">Ver horarios de tutorías</span>
-</button>
-<button class="service-card reveal" data-service="interbibliotecario" type="button">
-<div class="service-icon"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg></div>
-<h3>Préstamo interbibliotecario</h3>
-<p>Si no tenemos el título, lo gestionamos con bibliotecas aliadas de la región.</p>
-<span class="service-more">Ver cómo solicitarlo</span>
-</button>
-</div>
-</div>
-</section>
-
-<section class="section" id="como-funciona">
-<div class="wrap">
-<div class="section-head center reveal">
-<span class="eyebrow">Proceso de préstamo</span>
-<h2>Cómo funciona</h2>
-<p>Un flujo verificable: la solicitud no se convierte en préstamo hasta que la biblioteca la aprueba y entrega el ejemplar.</p>
-</div>
-<div class="steps">
-<div class="step reveal"><div class="step-num">01</div><h3>Solicita</h3><p>El estudiante encuentra el título y envía la solicitud desde su ficha. Aún no se descuenta inventario.</p></div>
-<div class="step reveal"><div class="step-num">02</div><h3>Aprueba</h3><p>Biblioteca verifica disponibilidad y aprueba o rechaza. Solo al aprobar se aparta una copia.</p></div>
-<div class="step reveal"><div class="step-num">03</div><h3>Entrega</h3><p>El personal registra la entrega física y el sistema calcula la fecha límite en ocho días hábiles.</p></div>
-<div class="step reveal"><div class="step-num">04</div><h3>Confirma</h3><p>El estudiante reporta la devolución y biblioteca la confirma al recibir el libro; entonces vuelve al inventario.</p></div>
-</div>
-</div>
-</section>
-
-<section class="section" id="tutorias">
-<div class="wrap">
-<div class="section-head center reveal">
-<span class="eyebrow">Acompañamiento académico</span>
-<h2>Horarios de tutorías</h2>
-<p>Consulta día, hora, docente y modalidad de la tutoría de cada asignatura. Filtra por día o busca por materia y docente.</p>
-</div>
-<div class="tut-controls reveal">
-<div class="catalog-search">
-<svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line></svg>
-<input aria-label="Buscar tutoría" id="tutSearch" placeholder="Buscar asignatura o docente…" type="text"/>
-</div>
-<div class="chip-row" id="tutDayFilter">
-<button class="chip active" data-day="todos" type="button">Todos</button>
-<button class="chip" data-day="lunes" type="button">Lunes</button>
-<button class="chip" data-day="martes" type="button">Martes</button>
-<button class="chip" data-day="miercoles" type="button">Miércoles</button>
-<button class="chip" data-day="jueves" type="button">Jueves</button>
-<button class="chip" data-day="viernes" type="button">Viernes</button>
-</div>
-</div>
-<div class="tut-grid reveal" id="tutGrid">
-<article class="tut-card" data-day="lunes">
-<div class="tut-card-top"><span class="tut-day-badge">Lunes</span><span class="tut-mode tut-mode-presencial">Presencial</span></div>
-<h3>Cálculo Diferencial</h3>
-<p class="tut-teacher">Prof. Laura Gómez</p>
-<div class="tut-meta">
-<span><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 3"></path></svg>2:00 p. m. – 4:00 p. m.</span>
-<span><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>Sala B203</span>
-</div>
-</article>
-<article class="tut-card" data-day="martes">
-<div class="tut-card-top"><span class="tut-day-badge">Martes</span><span class="tut-mode tut-mode-presencial">Presencial</span></div>
-<h3>Programación I</h3>
-<p class="tut-teacher">Prof. Andrés Rico</p>
-<div class="tut-meta">
-<span><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 3"></path></svg>10:00 a. m. – 12:00 p. m.</span>
-<span><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>Laboratorio de Sistemas 2</span>
-</div>
-</article>
-<article class="tut-card" data-day="miercoles">
-<div class="tut-card-top"><span class="tut-day-badge">Miércoles</span><span class="tut-mode tut-mode-presencial">Presencial</span></div>
-<h3>Anatomía Humana</h3>
-<p class="tut-teacher">Prof. Camila Torres</p>
-<div class="tut-meta">
-<span><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 3"></path></svg>8:00 a. m. – 10:00 a. m.</span>
-<span><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>Laboratorio de Ciencias de la Salud</span>
-</div>
-</article>
-<article class="tut-card" data-day="jueves">
-<div class="tut-card-top"><span class="tut-day-badge">Jueves</span><span class="tut-mode tut-mode-virtual">Virtual</span></div>
-<h3>Contabilidad Financiera</h3>
-<p class="tut-teacher">Prof. Julián Peña</p>
-<div class="tut-meta">
-<span><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 3"></path></svg>3:00 p. m. – 5:00 p. m.</span>
-<span><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><rect height="16" rx="2" width="20" x="2" y="4"></rect><path d="m22 7-10 6L2 7"></path></svg>Enlace por Microsoft Teams</span>
-</div>
-<a class="tut-link" href="#">Unirse a la videollamada</a>
-</article>
-<article class="tut-card" data-day="viernes">
-<div class="tut-card-top"><span class="tut-day-badge">Viernes</span><span class="tut-mode tut-mode-presencial">Presencial</span></div>
-<h3>Derecho Constitucional</h3>
-<p class="tut-teacher">Prof. Mónica Duarte</p>
-<div class="tut-meta">
-<span><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 3"></path></svg>9:00 a. m. – 11:00 a. m.</span>
-<span><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>Sala A301</span>
-</div>
-</article>
-<article class="tut-card" data-day="lunes">
-<div class="tut-card-top"><span class="tut-day-badge">Lunes</span><span class="tut-mode tut-mode-presencial">Presencial</span></div>
-<h3>Estructuras de Datos</h3>
-<p class="tut-teacher">Prof. Andrés Rico</p>
-<div class="tut-meta">
-<span><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 3"></path></svg>4:00 p. m. – 6:00 p. m.</span>
-<span><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>Laboratorio de Sistemas 1</span>
-</div>
-</article>
-<article class="tut-card" data-day="martes">
-<div class="tut-card-top"><span class="tut-day-badge">Martes</span><span class="tut-mode tut-mode-presencial">Presencial</span></div>
-<h3>Microbiología</h3>
-<p class="tut-teacher">Prof. Diana Salcedo</p>
-<div class="tut-meta">
-<span><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 3"></path></svg>2:00 p. m. – 4:00 p. m.</span>
-<span><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>Laboratorio de Biológicas</span>
-</div>
-</article>
-<article class="tut-card" data-day="miercoles">
-<div class="tut-card-top"><span class="tut-day-badge">Miércoles</span><span class="tut-mode tut-mode-virtual">Virtual</span></div>
-<h3>Macroeconomía</h3>
-<p class="tut-teacher">Prof. Felipe Nieto</p>
-<div class="tut-meta">
-<span><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 3"></path></svg>1:00 p. m. – 3:00 p. m.</span>
-<span><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><rect height="16" rx="2" width="20" x="2" y="4"></rect><path d="m22 7-10 6L2 7"></path></svg>Enlace por Google Meet</span>
-</div>
-<a class="tut-link" href="#">Unirse a la videollamada</a>
-</article>
-<article class="tut-card" data-day="jueves">
-<div class="tut-card-top"><span class="tut-day-badge">Jueves</span><span class="tut-mode tut-mode-presencial">Presencial</span></div>
-<h3>Redacción y Argumentación Jurídica</h3>
-<p class="tut-teacher">Prof. Sara Beltrán</p>
-<div class="tut-meta">
-<span><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 3"></path></svg>10:00 a. m. – 12:00 p. m.</span>
-<span><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>Sala A210</span>
-</div>
-</article>
-<article class="tut-card" data-day="viernes">
-<div class="tut-card-top"><span class="tut-day-badge">Viernes</span><span class="tut-mode tut-mode-presencial">Presencial</span></div>
-<h3>Ecuaciones Diferenciales</h3>
-<p class="tut-teacher">Prof. Laura Gómez</p>
-<div class="tut-meta">
-<span><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 3"></path></svg>2:00 p. m. – 4:00 p. m.</span>
-<span><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>Sala B201</span>
-</div>
-</article>
-</div>
-<div class="catalog-empty" id="tutEmpty">
-<svg fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line></svg>
-<p>No encontramos tutorías que coincidan con tu búsqueda.<br/>Prueba con otra materia, docente o día.</p>
-</div>
-</div>
-</section><section class="section section-alt" id="horarios">
-<div class="wrap">
-<div class="hours-wrap">
-<div class="reveal">
-<span class="eyebrow">Atención al público</span>
-<h2 style="margin-top:10px;font-size:clamp(1.6rem,3vw,2.1rem);">Horarios</h2>
-<table class="hours-table">
-<tr><td>Lunes a viernes</td><td>7:00 a. m. – 8:00 p. m.</td></tr>
-<tr><td>Sábados</td><td>8:00 a. m. – 1:00 p. m.</td></tr>
-<tr><td>Domingos y festivos</td><td>Cerrado</td></tr>
-</table>
-<p class="hours-note">Durante semanas de exámenes el horario se extiende hasta las 10:00 p. m. de lunes a viernes. Consulta el calendario académico para fechas exactas.</p>
-</div>
-<form class="suggest-form reveal" id="suggestForm">
-<span class="eyebrow">Buzón de sugerencias</span>
-<h3 style="margin-top:8px;">¿No encontraste lo que buscabas?</h3>
-<p>Cuéntanos qué libro físico necesitas y evaluamos incluirlo en la colección.</p>
-<div class="form-row">
-<div class="field"><label for="sgNombre">Nombre</label><input id="sgNombre" required="" type="text"/></div>
-<div class="field"><label for="sgCorreo">Correo institucional</label><input id="sgCorreo" required="" type="email"/></div>
-</div>
-<div class="form-row full">
-<div class="field"><label for="sgTitulo">Título sugerido</label><input id="sgTitulo" required="" type="text"/></div>
-</div>
-<div class="form-row full">
-<div class="field"><label for="sgMensaje">Comentario (opcional)</label><textarea id="sgMensaje"></textarea></div>
-</div>
-<button class="submit-btn" type="submit">Enviar sugerencia</button>
-<p class="form-msg" id="formMsg"></p>
-</form>
-</div>
-</div>
-</section>
-</main>
-
-<footer class="site-footer" id="contacto">
-<div class="wrap">
-<div class="footer-grid">
-<div class="footer-brand reveal">
-<img class="footer-university-logo" src="img/logo-unitropico-transparente.png" alt="Logo de la Universidad Internacional del Trópico Americano"/>
-<p>La Biblioteca de Unitropico acompaña a estudiantes, docentes e investigadores de la Orinoquía colombiana en la construcción de conocimiento.</p>
-<div aria-label="Redes sociales oficiales de Unitropico" class="social-row">
-<a aria-label="Facebook oficial de Unitropico" href="https://www.facebook.com/unitropico.edu.co/" rel="noopener noreferrer" target="_blank" title="Facebook"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3Z"></path></svg></a>
-<a aria-label="Instagram oficial de Unitropico" href="https://www.instagram.com/unitropicooficial/" rel="noopener noreferrer" target="_blank" title="Instagram"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="20" rx="5" width="20" x="2" y="2"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" fill="currentColor" r="1" stroke="none"></circle></svg></a>
-<a aria-label="X oficial de Unitropico" href="https://x.com/Unitropico" rel="noopener noreferrer" target="_blank" title="X"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="m5 4 14 16M19 4 5 20"></path></svg></a>
-<a aria-label="YouTube oficial de Unitropico" href="https://www.youtube.com/channel/UCfUDc2juc_RXEXwWiCfN4IA" rel="noopener noreferrer" target="_blank" title="YouTube"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="14" rx="4" width="20" x="2" y="5"></rect><polygon fill="currentColor" points="10 9 15 12 10 15 10 9" stroke="none"></polygon></svg></a>
-<a aria-label="LinkedIn oficial de Unitropico" href="https://www.linkedin.com/in/universidad-internacional-del-tr%C3%B3pico-americano-unitr%C3%B3pico-6702a9230/" rel="noopener noreferrer" target="_blank" title="LinkedIn"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><rect height="18" rx="3" width="18" x="3" y="3"></rect><path d="M8 10v7M8 7v.01M12 17v-4a3 3 0 0 1 6 0v4M12 10v7"></path></svg></a>
-<a aria-label="TikTok oficial de Unitropico" href="https://www.tiktok.com/@unitropicoinforma" rel="noopener noreferrer" target="_blank" title="TikTok"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M15 4v11.5a4.5 4.5 0 1 1-4-4.47"></path><path d="M15 4c.7 2.4 2.3 4 5 4.5"></path></svg></a>
-</div>
-</div>
-<div class="footer-col reveal">
-<h4>Explora</h4>
-<ul>
-<li><a href="#catalogo">Catálogo</a></li>
-<li><a href="#servicios">Servicios</a></li>
-<li><a href="#como-funciona">Cómo funciona</a></li>
-</ul>
-</div>
-<div class="footer-col reveal">
-<h4>Horarios</h4>
-<ul>
-<li>Lun – Vie: 7:00 a.m. – 8:00 p.m.</li>
-<li>Sábados: 8:00 a.m. – 1:00 p.m.</li>
-<li>Domingos: cerrado</li>
-</ul>
-</div>
-<div class="footer-col reveal">
-<h4>Contacto</h4>
-<ul class="footer-contact">
-<li><svg fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg> Carrera 19 No. 39-40 · Yopal, Casanare</li>
-<li><svg fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.68 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.32 1.85.55 2.81.68A2 2 0 0 1 22 16.92Z"></path></svg> PBX +57 (601) 9157005 · Atención al ciudadano ext. 100</li>
-<li><svg fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><path d="M4 4h16v16H4Z"></path><path d="m4 6 8 7 8-7"></path></svg> Canal institucional: vur@unitropico.edu.co</li>
-</ul>
-</div>
-</div>
-<div class="footer-bottom">
-<span>© 2026 Biblioteca · Universidad Internacional del Trópico Americano (Unitropico)</span>
-<span>Yopal, Casanare, Colombia</span>
-</div>
-</div>
-</footer>
-
-<div aria-hidden="true" class="modal-overlay" id="serviceModalOverlay">
-<div aria-labelledby="serviceModalTitle" aria-modal="true" class="modal-box service-modal-box" role="dialog">
-<button aria-label="Cerrar información del servicio" class="modal-close" id="serviceModalClose" type="button"><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg></button>
-<span class="book-tab modal-tab">Servicio bibliotecario</span>
-<h3 id="serviceModalTitle">Servicio</h3>
-<p class="service-modal-intro" id="serviceModalIntro"></p>
-<div id="serviceModalContent"></div>
-<p class="service-modal-note" id="serviceModalNote"></p>
-<button class="modal-reserve" id="serviceModalAction" type="button">Entendido</button>
-</div>
-</div>
-<div aria-hidden="true" class="modal-overlay" id="modalOverlay">
-<div aria-labelledby="modalTitle" aria-modal="true" class="modal-box" role="dialog">
-<button aria-label="Cerrar" class="modal-close" id="modalClose" type="button"><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg></button>
-<span class="book-tab modal-tab" id="modalTab">Programa</span>
-<h3 id="modalTitle">Título del libro</h3>
-<p class="modal-author" id="modalAuthor">Autor</p>
-<div class="modal-badges" id="modalBadges"></div>
-<div class="ficha-grid">
-<div><span>Autor</span><strong id="modalAuthorFicha">Autor</strong></div>
-<div><span>Año</span><strong id="modalYear">2024</strong></div>
-<div><span>Código topográfico</span><strong id="modalCode">000.0 ABC</strong></div>
-<div><span>ISBN</span><strong id="modalISBN">000-0-00-000000-0</strong></div>
-<div><span>Facultad</span><strong id="modalCategory">Facultad</strong></div>
-<div><span>Programa</span><strong id="modalProgram">Programa</strong></div>
-<div><span>Área</span><strong id="modalArea">Área</strong></div>
-<div><span>Ubicación física</span><strong id="modalLocation">Estante</strong></div>
-</div>
-<div class="copy-box">
-<div><span>Copias totales</span><strong id="modalTotalCopies">0</strong></div>
-<div><span>Disponibles</span><strong id="modalAvailableCopies">0</strong></div>
-<div><span>Prestadas</span><strong id="modalBorrowedCopies">0</strong></div>
-</div>
-<p class="modal-synopsis" id="modalSynopsis">Descripción…</p>
-<p class="modal-status"><span class="status-dot" id="modalStatus">Disponible</span></p>
-<p class="return-date" id="modalReturnDate"></p>
-<button class="modal-favorite" id="modalFavorite" type="button" aria-pressed="false">☆ Guardar en favoritos</button>
-<button class="modal-digital" id="modalDigital" style="display:none;" type="button">
-<svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"></path></svg>
-      Leer libro digital
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport" />
+    <title>Biblioteca Unitropico · Catálogo y servicios</title>
+    <meta
+      content="Catálogo de libros físicos, disponibilidad y servicios de la Biblioteca de la Universidad Internacional del Trópico Americano - Unitropico, Yopal, Casanare."
+      name="description"
+    />
+    <link href="img/escudo-unitropico-transparente.png" rel="icon" type="image/png" />
+    <link href="css/styles.css" rel="stylesheet" />
+    <meta content="#1F4B3F" name="theme-color" />
+    <link crossorigin href="https://cdnjs.cloudflare.com" rel="preconnect" />
+    <meta content="light dark" name="color-scheme" />
+    <meta content="website" property="og:type" />
+    <meta content="Biblioteca Unitropico" property="og:site_name" />
+    <meta content="Biblioteca Unitropico · Catálogo, tutorías y servicios" property="og:title" />
+    <meta
+      content="Consulta el catálogo físico, los horarios de tutorías por materia y los servicios de la Biblioteca de Unitropico en Yopal, Casanare."
+      property="og:description"
+    />
+    <meta content="es_CO" property="og:locale" />
+    <meta content="https://www.unitropico.edu.co/" property="og:url" />
+    <meta content="summary" name="twitter:card" />
+    <meta content="Biblioteca Unitropico · Catálogo, tutorías y servicios" name="twitter:title" />
+    <meta
+      content="Consulta el catálogo físico, los horarios de tutorías por materia y los servicios de la Biblioteca de Unitropico."
+      name="twitter:description"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Library",
+        "name": "Biblioteca Unitropico",
+        "description": "Biblioteca de la Universidad Internacional del Trópico Americano (Unitropico).",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Carrera 19 No. 39-40",
+          "addressLocality": "Yopal",
+          "addressRegion": "Casanare",
+          "addressCountry": "CO"
+        },
+        "telephone": "+57 601 9157005",
+        "email": "vur@unitropico.edu.co",
+        "openingHours": ["Mo-Fr 07:00-20:00", "Sa 08:00-13:00"]
+      }
+    </script>
+  </head>
+  <body>
+    <div aria-hidden="true" class="reading-progress" id="readingProgress"><span></span></div>
+    <div class="user-tools" aria-label="Herramientas personales">
+      <button
+        aria-controls="accountOverlay"
+        class="account-btn"
+        id="accountBtn"
+        type="button"
+        title="Cambiar perfil de demostración"
+      >
+        <span aria-hidden="true" class="account-avatar">U</span>
+        <span><small>Perfil demo</small><strong id="accountRoleLabel">Estudiante</strong></span>
+      </button>
+      <button
+        aria-controls="misReservasPanel"
+        aria-expanded="false"
+        class="reservas-btn"
+        id="misReservasBtn"
+        type="button"
+      >
+        <svg
+          fill="none"
+          height="18"
+          stroke="currentColor"
+          stroke-width="2"
+          viewbox="0 0 24 24"
+          width="18"
+        >
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"></path>
+        </svg>
+        <span>Mis préstamos</span>
+        <span class="reservas-badge" id="misReservasCount">0</span>
+      </button>
+      <button
+        aria-controls="adminPanel"
+        aria-expanded="false"
+        class="admin-access-btn"
+        hidden
+        id="adminAccessBtn"
+        type="button"
+      >
+        <svg
+          aria-hidden="true"
+          fill="none"
+          height="18"
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          viewbox="0 0 24 24"
+          width="18"
+        >
+          <rect height="16" rx="3" width="16" x="4" y="4"></rect>
+          <path d="M8 9h8M8 13h5M8 17h3"></path></svg
+        ><span>Gestión</span><span class="reservas-badge" id="adminPendingCount">0</span>
+      </button>
+      <button
+        aria-controls="miBibliotecaPanel"
+        aria-expanded="false"
+        class="library-btn"
+        id="miBibliotecaBtn"
+        type="button"
+        title="Mi biblioteca"
+      >
+        <span aria-hidden="true">★</span><span>Mi biblioteca</span>
+      </button>
+    </div>
+    <button
+      aria-label="Cambiar tema"
+      class="theme-toggle"
+      id="themeToggle"
+      title="Cambiar tema"
+      type="button"
+    >
+      <span aria-hidden="true">☾</span>
     </button>
-<button class="modal-reserve" id="modalReserve">Solicitar préstamo físico</button>
-</div>
-</div>
-
-<div aria-hidden="true" class="modal-overlay account-overlay" id="accountOverlay">
-<div aria-labelledby="accountTitle" aria-modal="true" class="modal-box account-modal" role="dialog">
-<button aria-label="Cerrar selector de perfil" class="modal-close" id="accountClose" type="button"><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg></button>
-<span class="book-tab modal-tab">Acceso de demostración</span>
-<h3 id="accountTitle">¿Cómo quieres explorar la biblioteca?</h3>
-<p class="account-intro">Cambia entre las dos experiencias para probar el flujo completo. No son cuentas reales ni tienen seguridad de producción.</p>
-<div class="role-grid">
-<button class="role-card" data-role-switch="student" type="button">
-<span aria-hidden="true" class="role-icon">E</span><span><strong>Estudiante</strong><small>Busca libros, solicita préstamos y reporta devoluciones.</small></span><span aria-hidden="true">→</span>
-</button>
-<button class="role-card" data-role-switch="admin" type="button">
-<span aria-hidden="true" class="role-icon">A</span><span><strong>Administrativo</strong><small>Aprueba solicitudes, registra entregas y confirma devoluciones.</small></span><span aria-hidden="true">→</span>
-</button>
-</div>
-<p class="demo-warning"><strong>Modo local:</strong> cualquiera puede cambiar de perfil y los datos viven únicamente en este navegador. Para uso institucional se requiere autenticación, servidor y base de datos.</p>
-</div>
-</div>
-
-<aside aria-hidden="true" aria-label="Gestión de circulación" class="admin-panel" id="adminPanel">
-<div class="admin-panel-head">
-<div><span class="eyebrow">Administración · demo local</span><h2>Circulación bibliotecaria</h2><p>Controla cada paso antes de afectar el inventario.</p></div>
-<button aria-label="Cerrar gestión de circulación" class="personal-panel-close" id="adminPanelClose" type="button">×</button>
-</div>
-<div class="admin-kpis" id="adminKpis"></div>
-<div class="admin-queue-head"><div><h3>Cola de movimientos</h3><p>Las acciones se habilitan según el estado de cada solicitud.</p></div><span id="adminQueueSummary"></span></div>
-<div class="admin-queue" id="adminQueue"></div>
-</aside>
-<div class="admin-backdrop" id="adminBackdrop"></div>
-
-<aside aria-hidden="true" aria-label="Mi biblioteca" class="personal-panel" id="miBibliotecaPanel">
-  <div class="personal-panel-head">
-    <div><span class="eyebrow">Guardado en este navegador</span><h2>Mi biblioteca</h2></div>
-    <button aria-label="Cerrar Mi biblioteca" class="personal-panel-close" id="miBibliotecaClose" type="button">×</button>
-  </div>
-  <div class="personal-tabs" role="tablist" aria-label="Secciones de Mi biblioteca">
-    <button class="active" data-personal-tab="favorites" role="tab" aria-selected="true" type="button">Favoritos <span id="favoriteCount">0</span></button>
-    <button data-personal-tab="recent" role="tab" aria-selected="false" type="button">Recientes <span id="recentCount">0</span></button>
-    <button data-personal-tab="settings" role="tab" aria-selected="false" type="button">Datos</button>
-  </div>
-  <div class="personal-content">
-    <section class="personal-tab-panel active" data-personal-panel="favorites"><div class="personal-book-list" id="favoriteList"></div></section>
-    <section class="personal-tab-panel" data-personal-panel="recent"><div class="personal-book-list" id="recentList"></div></section>
-    <section class="personal-tab-panel" data-personal-panel="settings">
-      <div class="data-tools">
-        <h3>Respaldo local</h3><p>Exporta favoritos, circulación, historial, perfil de demostración y progreso de lectura en un archivo JSON.</p>
-        <button id="exportDataBtn" type="button">Exportar mis datos</button>
-        <label class="import-label" for="importDataInput">Importar respaldo</label><input accept="application/json,.json" id="importDataInput" type="file"/>
-        <button class="danger" id="clearLocalDataBtn" type="button">Borrar datos locales</button>
+    <div class="reservas-panel" id="misReservasPanel">
+      <div class="reservas-panel-head">
+        <div>
+          <small>Ciclo de circulación</small>
+          <h4>Mis préstamos</h4>
+        </div>
+        <button aria-label="Cerrar panel de préstamos" id="misReservasClose" type="button">
+          ×
+        </button>
       </div>
-    </section>
-  </div>
-</aside>
-<div class="personal-backdrop" id="personalBackdrop"></div>
+      <p class="reservas-empty" id="misReservasEmpty">
+        Aún no tienes solicitudes o préstamos. Los movimientos de esta demostración quedan guardados
+        solo en este navegador.
+      </p>
+      <ul class="reservas-list" id="misReservasList"></ul>
+    </div>
+    <button aria-label="Volver arriba" class="back-to-top" id="backToTopBtn" type="button">
+      <svg fill="none" stroke="currentColor" stroke-width="2.4" viewbox="0 0 24 24">
+        <path d="M12 19V5"></path>
+        <path d="m5 12 7-7 7 7"></path>
+      </svg>
+    </button>
+    <div aria-live="polite" class="connection-status" id="connectionStatus" role="status">
+      Modo sin conexión: las páginas visitadas seguirán disponibles.
+    </div>
+    <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+    <header class="site-header" id="siteHeader">
+      <div class="header-inner">
+        <a class="brand" href="#hero">
+          <img
+            class="brand-mark university-logo"
+            src="img/escudo-unitropico-transparente.png"
+            alt="Escudo de la Universidad Internacional del Trópico Americano"
+            decoding="async"
+            height="54"
+            width="54"
+          />
+          <span class="brand-text"
+            ><strong>Unitropico</strong><span>Biblioteca universitaria</span></span
+          >
+        </a>
+        <nav class="main-nav" id="mainNav">
+          <ul>
+            <li><a href="#hero">Inicio</a></li>
+            <li><a href="#catalogo">Catálogo</a></li>
+            <li><a href="#copias-digitales">Copias digitales</a></li>
+            <li><a href="#servicios">Servicios</a></li>
+            <li><a href="#como-funciona">Cómo funciona</a></li>
+            <li><a href="#tutorias">Tutorías</a></li>
+            <li><a href="#horarios">Horarios</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+          </ul>
+        </nav>
+        <a class="header-cta" href="#catalogo">
+          <svg
+            fill="none"
+            height="16"
+            stroke="currentColor"
+            stroke-width="2"
+            viewbox="0 0 24 24"
+            width="16"
+          >
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="21" x2="16.65" y1="21" y2="16.65"></line>
+          </svg>
+          Consultar catálogo
+        </a>
+        <button
+          aria-controls="mainNav"
+          aria-expanded="false"
+          aria-label="Abrir menú"
+          class="nav-toggle"
+          id="navToggle"
+          type="button"
+        >
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+            <line x1="3" x2="21" y1="6" y2="6"></line>
+            <line x1="3" x2="21" y1="12" y2="12"></line>
+            <line x1="3" x2="21" y1="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+    <main id="contenido-principal">
+      <section class="hero" id="hero">
+        <svg
+          aria-hidden="true"
+          class="hero-scene"
+          preserveaspectratio="xMidYMax slice"
+          viewbox="0 0 1200 520"
+        >
+          <radialgradient cx="50%" cy="100%" id="sunGlow" r="60%">
+            <stop offset="0%" stop-color="#DDD19E" stop-opacity="0.55"></stop>
+            <stop offset="100%" stop-color="#DDD19E" stop-opacity="0"></stop>
+          </radialgradient>
+          <circle cx="600" cy="430" fill="url(#sunGlow)" r="260"></circle>
+          <circle cx="600" cy="430" fill="#B5A260" opacity="0.85" r="92"></circle>
+          <rect fill="#015C57" height="6" opacity="0.4" width="1200" x="0" y="430"></rect>
+          <g fill="#015C57" opacity="0.55">
+            <path
+              d="M120 430 C118 360 128 330 110 300 C128 312 138 330 138 345 C150 322 172 312 188 312 C168 326 152 350 146 372 C160 358 182 352 198 354 C176 364 156 384 146 408 C140 416 130 424 126 430 Z"
+            ></path>
+          </g>
+          <g fill="#015C57" opacity="0.62">
+            <path
+              d="M300 430 C297 345 310 308 288 270 C310 285 322 308 322 326 C337 298 364 286 384 286 C360 303 341 332 333 360 C350 343 376 336 396 339 C370 351 346 376 333 405 C326 414 314 423 309 430 Z"
+            ></path>
+          </g>
+          <g fill="#015C57" opacity="0.7">
+            <path
+              d="M900 430 C896 332 912 288 884 244 C912 261 927 288 927 309 C946 276 978 262 1002 262 C972 282 949 316 939 350 C960 330 991 322 1015 326 C984 340 955 369 939 403 C931 414 916 423 910 430 Z"
+            ></path>
+          </g>
+          <g fill="#015C57" opacity="0.6">
+            <path
+              d="M1050 430 C1047 360 1058 330 1040 300 C1058 312 1068 330 1068 345 C1080 322 1102 312 1118 312 C1098 326 1082 350 1076 372 C1090 358 1112 352 1128 354 C1106 364 1086 384 1076 408 C1070 416 1060 424 1056 430 Z"
+            ></path>
+          </g>
+          <path d="M0 440 Q300 410 600 432 T1200 440 V520 H0 Z" fill="#014843"></path>
+          <g fill="#015C57" opacity=".75">
+            <path
+              d="M200 200 q10 -8 20 0 q10 -8 20 0"
+              fill="none"
+              stroke="#015C57"
+              stroke-width="2"
+            ></path>
+            <path
+              d="M880 160 q10 -8 20 0 q10 -8 20 0"
+              fill="none"
+              stroke="#015C57"
+              stroke-width="2"
+            ></path>
+          </g>
+        </svg>
+        <div class="hero-inner">
+          <div class="hero-experience">
+            <div class="hero-copy">
+              <div aria-live="polite" class="hero-live" id="libraryLiveBadge" role="status">
+                <span aria-hidden="true" class="hero-live-dot"></span>
+                <span id="libraryLiveStatus">Consultando horario de hoy…</span>
+              </div>
+              <span class="eyebrow hero-eyebrow"
+                ><span aria-hidden="true">✦</span> Experiencia Biblioteca Unitropico</span
+              >
+              <h1>El conocimiento de la <em>Orinoquía</em>, en tus manos</h1>
+              <p class="hero-sub">
+                Explora <strong id="heroCatalogCount">el catálogo universitario</strong>, consulta
+                su disponibilidad real en esta demostración y convierte cada búsqueda en el comienzo
+                de una gran idea.
+              </p>
+              <div class="hero-search-wrap">
+                <form class="hero-search" id="heroSearchForm" role="search">
+                  <svg
+                    fill="none"
+                    height="18"
+                    stroke="#5B5848"
+                    stroke-width="2"
+                    viewbox="0 0 24 24"
+                    width="18"
+                  >
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <line x1="21" x2="16.65" y1="21" y2="16.65"></line>
+                  </svg>
+                  <input
+                    aria-autocomplete="list"
+                    aria-controls="heroSuggestions"
+                    aria-expanded="false"
+                    aria-label="Buscar en el catálogo"
+                    id="heroSearchInput"
+                    placeholder="¿Qué quieres descubrir hoy?"
+                    type="text"
+                  />
+                  <button type="submit">Buscar</button>
+                </form>
+                <div
+                  aria-label="Sugerencias de búsqueda"
+                  class="search-suggestions"
+                  id="heroSuggestions"
+                  role="listbox"
+                ></div>
+              </div>
+              <p class="hero-search-hint">
+                <kbd>Ctrl</kbd><span>+</span><kbd>K</kbd> para buscar desde cualquier lugar
+              </p>
+              <div aria-label="Explorar colecciones" class="hero-chips">
+                <button data-quick="ingenierias" type="button">Ingenierías</button>
+                <button data-quick="salud-biologicas" type="button">Salud y Biológicas</button>
+                <button data-quick="administrativas-economicas" type="button">
+                  Administrativas y Económicas
+                </button>
+                <button data-quick="humanidades-juridicas" type="button">
+                  Humanidades y Jurídicas
+                </button>
+              </div>
+            </div>
+            <aside aria-labelledby="featuredBookTitle" class="hero-featured">
+              <span class="hero-featured-kicker"
+                ><span aria-hidden="true">●</span> Lectura digital destacada</span
+              >
+              <div class="hero-featured-content">
+                <div class="hero-book-cover">
+                  <span aria-hidden="true" class="hero-book-glow"></span>
+                  <img
+                    alt="Portada de Estructuras de Datos en C++"
+                    decoding="async"
+                    fetchpriority="high"
+                    height="1235"
+                    src="pdfs/estructuras-de-datos-en-cpp-paginas/pagina-001.webp"
+                    width="938"
+                  />
+                </div>
+                <div class="hero-featured-info">
+                  <span>Ingeniería de Sistemas</span>
+                  <h2 id="featuredBookTitle">Estructuras de Datos en C++</h2>
+                  <p>Luis Joyanes e Ignacio Zahonero · Disponible en línea</p>
+                  <div class="hero-featured-actions">
+                    <button id="heroFeaturedRead" type="button">
+                      Leer ahora <span aria-hidden="true">→</span>
+                    </button>
+                    <button id="heroFeaturedDetails" type="button">Ver ficha</button>
+                  </div>
+                </div>
+              </div>
+            </aside>
+          </div>
+          <a
+            class="hero-scroll-cue"
+            href="#experiencia"
+            aria-label="Descubrir la experiencia de la biblioteca"
+          >
+            <span>Descubre más</span><span aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </section>
 
-<div class="pdf-overlay" id="pdfOverlay">
-<div class="pdf-box">
-<div class="pdf-box-head">
-<span id="pdfViewerTitle">Título del libro</span>
-<div class="pdf-box-actions">
-<span class="pdf-page-indicator" id="pdfPageIndicator">Página 1 de 1</span>
-<form class="pdf-goto" id="pdfGotoForm">
-<label for="pdfGotoInput">Ir a página</label>
-<input aria-label="Ir a la página número" id="pdfGotoInput" inputmode="numeric" min="1" placeholder="#" type="number"/>
-</form>
-<a href="#" id="pdfDownloadLink" rel="noopener" target="_blank">Abrir en pestaña nueva</a>
-<button aria-label="Cerrar visor" class="modal-close" id="pdfClose"><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg></button>
-</div>
-</div>
-<div class="pdf-book-stage" id="pdfBookStage">
-<div class="pdf-loading" id="pdfLoading">
-<div aria-hidden="true" class="pdf-spinner"></div>
-<p id="pdfLoadingText">Preparando tu libro…</p>
-</div>
-<div class="pdf-book-frame" id="pdfBookFrame">
-<div aria-hidden="true" class="pdf-book" id="pdfBook"></div>
-</div>
-<button aria-label="Página anterior" class="pdf-nav pdf-nav-prev" id="pdfPrev" type="button">
-<svg fill="none" stroke="currentColor" stroke-width="2.4" viewbox="0 0 24 24"><path d="M15 18l-6-6 6-6"></path></svg>
-</button>
-<button aria-label="Página siguiente" class="pdf-nav pdf-nav-next" id="pdfNext" type="button">
-<svg fill="none" stroke="currentColor" stroke-width="2.4" viewbox="0 0 24 24"><path d="M9 18l6-6-6-6"></path></svg>
-</button>
+      <section aria-label="Accesos destacados" class="experience-rail" id="experiencia">
+        <div class="wrap experience-rail-grid">
+          <a class="experience-rail-item" href="#catalogo">
+            <span aria-hidden="true" class="experience-rail-icon">⌕</span>
+            <span><small>Explora sin límites</small><strong>Catálogo por programas</strong></span>
+            <span aria-hidden="true" class="experience-arrow">→</span>
+          </a>
+          <a class="experience-rail-item" href="#copias-digitales">
+            <span aria-hidden="true" class="experience-rail-icon">◫</span>
+            <span><small>Disponible ahora</small><strong>Lectura digital inmersiva</strong></span>
+            <span aria-hidden="true" class="experience-arrow">→</span>
+          </a>
+          <a class="experience-rail-item" href="#tutorias">
+            <span aria-hidden="true" class="experience-rail-icon">✦</span>
+            <span
+              ><small>Tu agenda académica</small
+              ><strong id="todayTutoringSummary">Consulta las tutorías de hoy</strong></span
+            >
+            <span aria-hidden="true" class="experience-arrow">→</span>
+          </a>
+        </div>
+      </section>
 
-<iframe id="pdfFrame" style="display:none;" title="Visor de libro digital"></iframe>
-</div>
-</div>
-</div>
-<div aria-live="polite" class="toast" id="toast" role="status"></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-<script src="js/vendor/page-flip/page-flip.browser.js"></script>
-<script src="js/library-storage.js"></script>
-<script src="js/digital-books.js"></script>
-<script src="js/books.js"></script>
-<script src="js/library-circulation.js"></script>
-<script src="js/pdf-libros-precargados.js"></script>
-<script src="js/pdf-book-viewer.js"></script>
-<script src="js/tutorias.js"></script>
-<script src="js/script.js"></script>
-</body>
+      <section class="stats">
+        <div class="wrap">
+          <div class="stats-grid">
+            <div class="stat reveal">
+              <div class="stat-num" data-count="0" id="catalogTitlesCount">0</div>
+              <div class="stat-label">Títulos catalogados</div>
+            </div>
+            <div class="stat reveal">
+              <div class="stat-num" data-count="0" id="physicalCopiesCount">0</div>
+              <div class="stat-label">Copias físicas registradas</div>
+            </div>
+            <div class="stat reveal">
+              <div class="stat-num" data-count="0" id="availableCopiesCount">0</div>
+              <div class="stat-label">Copias disponibles ahora</div>
+            </div>
+            <div class="stat reveal">
+              <div class="stat-num" data-count="0" id="digitalBooksCount">0</div>
+              <div class="stat-label">Títulos con copia digital</div>
+            </div>
+          </div>
+          <p class="stats-source">
+            Datos calculados en tiempo real a partir del catálogo cargado en esta versión.
+          </p>
+        </div>
+      </section>
+
+      <section class="section section-alt" id="catalogo">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <span class="eyebrow">Colecciones por área académica</span>
+            <h2>Elige una categoría</h2>
+            <p>
+              Navega por facultad, programa académico y área de conocimiento para consultar copias
+              físicas disponibles.
+            </p>
+          </div>
+          <div class="category-grid reveal" id="categoryGrid"></div>
+          <div class="catalog-panel reveal" id="catalogPanel">
+            <div class="catalog-panel-head">
+              <div>
+                <button class="back-btn" id="backToCategories" type="button">
+                  ← Volver a categorías
+                </button>
+                <h3 id="selectedCategoryTitle">Categoría</h3>
+                <p id="selectedCategoryDescription">Libros disponibles en esta colección.</p>
+              </div>
+            </div>
+            <div class="navigation-step" id="programStep">
+              <span>2</span>
+              <strong>Selecciona un programa académico</strong>
+            </div>
+            <div class="subcategory-row" id="subcategoryRow"></div>
+            <div class="navigation-step" id="areaStep">
+              <span>3</span>
+              <strong>Filtra por área o asignatura</strong>
+            </div>
+            <div class="area-row" id="areaRow"></div>
+            <div class="catalog-controls">
+              <div class="catalog-search" role="search">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+                  <circle cx="11" cy="11" r="7"></circle>
+                  <line x1="21" x2="16.65" y1="21" y2="16.65"></line>
+                </svg>
+                <input
+                  aria-label="Buscar libro"
+                  id="catalogSearch"
+                  placeholder="Título, autor o palabra clave…"
+                  type="text"
+                />
+                <button
+                  aria-label="Limpiar búsqueda"
+                  class="search-clear"
+                  id="catalogSearchClear"
+                  title="Limpiar búsqueda"
+                  type="button"
+                >
+                  ×
+                </button>
+              </div>
+              <div
+                aria-live="polite"
+                class="catalog-result-summary"
+                id="catalogResultSummary"
+              ></div>
+            </div>
+            <div class="catalog-grid" id="catalogGrid"></div>
+          </div>
+          <div class="catalog-empty" id="catalogEmpty">
+            <svg fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24">
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="21" x2="16.65" y1="21" y2="16.65"></line>
+            </svg>
+            <p>
+              No encontramos libros que coincidan con tu búsqueda.<br />Prueba con otro título,
+              autor o categoría.
+            </p>
+            <button class="empty-reset" id="emptyReset" type="button">Limpiar filtros</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section digital-copies-section" id="copias-digitales">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <span class="eyebrow">Biblioteca digital</span>
+            <h2>Copias digitales</h2>
+            <p>
+              Consulta los libros que actualmente están disponibles para lectura en línea dentro de
+              la Biblioteca Unitropico.
+            </p>
+          </div>
+          <div class="digital-books-grid reveal" id="digitalBooksGrid" aria-live="polite"></div>
+          <p class="digital-books-empty" id="digitalBooksEmpty" hidden>
+            Por el momento no hay copias digitales disponibles.
+          </p>
+        </div>
+      </section>
+
+      <section class="section section-alt" id="servicios">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <span class="eyebrow">Lo que ofrecemos</span>
+            <h2>Servicios bibliotecarios</h2>
+            <p>Más que un préstamo de libros: acompañamiento completo a tu proceso académico.</p>
+          </div>
+          <div class="services-grid">
+            <button class="service-card reveal" data-service="prestamo" type="button">
+              <div class="service-icon">
+                <svg fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"></path>
+                </svg>
+              </div>
+              <h3>Préstamo a domicilio</h3>
+              <p>
+                Lleva los libros físicos a casa por 8 días hábiles, con la opción de renovarlos en
+                línea.
+              </p>
+              <span class="service-more">Ver requisitos y condiciones</span>
+            </button>
+            <button class="service-card reveal" data-service="salas" type="button">
+              <div class="service-icon">
+                <svg fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+              </div>
+              <h3>Salas de estudio grupal</h3>
+              <p>
+                Reserva un espacio para trabajar en equipo, con pizarra y conexión eléctrica
+                incluida.
+              </p>
+              <span class="service-more">Consultar uso y capacidad</span>
+            </button>
+            <button class="service-card reveal" data-service="disponibilidad" type="button">
+              <div class="service-icon">
+                <svg fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="2" x2="22" y1="12" y2="12"></line>
+                  <path
+                    d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z"
+                  ></path>
+                </svg>
+              </div>
+              <h3>Consulta de disponibilidad</h3>
+              <p>
+                Revisa si un libro físico está disponible, prestado y cuántas copias quedan en
+                biblioteca.
+              </p>
+              <span class="service-more">Conocer los estados del catálogo</span>
+            </button>
+            <button class="service-card reveal" data-service="investigacion" type="button">
+              <div class="service-icon">
+                <svg fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polygon
+                    points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"
+                  ></polygon>
+                </svg>
+              </div>
+              <h3>Asesoría en investigación</h3>
+              <p>
+                Acompañamiento personalizado para construir tu marco teórico y buscar fuentes
+                confiables.
+              </p>
+              <span class="service-more">Ver temas de asesoría</span>
+            </button>
+            <button class="service-card reveal" data-service="tutorias" type="button">
+              <div class="service-icon">
+                <svg fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24">
+                  <path d="M4 19h16"></path>
+                  <path d="M6 17V8l6-4 6 4v9"></path>
+                  <path d="M9 12h6"></path>
+                  <path d="M12 9v6"></path>
+                </svg>
+              </div>
+              <h3>Tutorías académicas</h3>
+              <p>
+                Consulta las áreas disponibles, los días de atención y los horarios de
+                acompañamiento.
+              </p>
+              <span class="service-more">Ver horarios de tutorías</span>
+            </button>
+            <button class="service-card reveal" data-service="interbibliotecario" type="button">
+              <div class="service-icon">
+                <svg fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24">
+                  <polyline points="17 1 21 5 17 9"></polyline>
+                  <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+                  <polyline points="7 23 3 19 7 15"></polyline>
+                  <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+                </svg>
+              </div>
+              <h3>Préstamo interbibliotecario</h3>
+              <p>Si no tenemos el título, lo gestionamos con bibliotecas aliadas de la región.</p>
+              <span class="service-more">Ver cómo solicitarlo</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="como-funciona">
+        <div class="wrap">
+          <div class="section-head center reveal">
+            <span class="eyebrow">Proceso de préstamo</span>
+            <h2>Cómo funciona</h2>
+            <p>
+              Un flujo verificable: la solicitud no se convierte en préstamo hasta que la biblioteca
+              la aprueba y entrega el ejemplar.
+            </p>
+          </div>
+          <div class="steps">
+            <div class="step reveal">
+              <div class="step-num">01</div>
+              <h3>Solicita</h3>
+              <p>
+                El estudiante encuentra el título y envía la solicitud desde su ficha. Aún no se
+                descuenta inventario.
+              </p>
+            </div>
+            <div class="step reveal">
+              <div class="step-num">02</div>
+              <h3>Aprueba</h3>
+              <p>
+                Biblioteca verifica disponibilidad y aprueba o rechaza. Solo al aprobar se aparta
+                una copia.
+              </p>
+            </div>
+            <div class="step reveal">
+              <div class="step-num">03</div>
+              <h3>Entrega</h3>
+              <p>
+                El personal registra la entrega física y el sistema calcula la fecha límite en ocho
+                días hábiles.
+              </p>
+            </div>
+            <div class="step reveal">
+              <div class="step-num">04</div>
+              <h3>Confirma</h3>
+              <p>
+                El estudiante reporta la devolución y biblioteca la confirma al recibir el libro;
+                entonces vuelve al inventario.
+              </p>
+            </div>
+          </div>
+          <div
+            aria-label="Responsabilidades de los perfiles de la biblioteca"
+            class="workflow-proof reveal"
+            id="workflowProof"
+          >
+            <article class="workflow-role workflow-role-student">
+              <span aria-hidden="true" class="workflow-role-icon"
+                ><svg
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.9"
+                  viewbox="0 0 24 24"
+                >
+                  <circle cx="12" cy="8" r="4"></circle>
+                  <path d="M4.5 21a7.5 7.5 0 0 1 15 0"></path></svg
+              ></span>
+              <div>
+                <span class="workflow-role-label">Experiencia estudiante</span>
+                <h3>Descubre, solicita y hace seguimiento</h3>
+                <p>
+                  Consulta la disponibilidad y reporta la devolución sin modificar por su cuenta el
+                  inventario.
+                </p>
+              </div>
+            </article>
+            <div aria-hidden="true" class="workflow-handoff">
+              <span></span
+              ><svg
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.8"
+                viewbox="0 0 24 24"
+              >
+                <path d="M5 12h14"></path>
+                <path d="m15 8 4 4-4 4"></path></svg
+              ><small>Control verificado</small>
+            </div>
+            <article class="workflow-role workflow-role-admin">
+              <span aria-hidden="true" class="workflow-role-icon"
+                ><svg
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.9"
+                  viewbox="0 0 24 24"
+                >
+                  <path d="M12 3 5 6v5c0 4.7 2.8 8.4 7 10 4.2-1.6 7-5.3 7-10V6l-7-3Z"></path>
+                  <path d="m9 12 2 2 4-4"></path></svg
+              ></span>
+              <div>
+                <span class="workflow-role-label">Operación bibliotecaria</span>
+                <h3>Aprueba, entrega y confirma</h3>
+                <p>
+                  El personal valida cada cambio de estado antes de actualizar las copias
+                  disponibles.
+                </p>
+              </div>
+            </article>
+            <p class="workflow-proof-note">
+              <span aria-hidden="true">✓</span
+              ><strong>Trazabilidad de punta a punta:</strong> ningún préstamo ni devolución se
+              completa automáticamente.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="tutorias">
+        <div class="wrap">
+          <div class="section-head center reveal">
+            <span class="eyebrow">Acompañamiento académico</span>
+            <h2>Horarios de tutorías</h2>
+            <p>
+              Consulta día, hora, docente y modalidad de la tutoría de cada asignatura. Filtra por
+              día o busca por materia y docente.
+            </p>
+          </div>
+          <div class="tut-controls reveal">
+            <div class="catalog-search">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+                <circle cx="11" cy="11" r="7"></circle>
+                <line x1="21" x2="16.65" y1="21" y2="16.65"></line>
+              </svg>
+              <input
+                aria-label="Buscar tutoría"
+                id="tutSearch"
+                placeholder="Buscar asignatura o docente…"
+                type="text"
+              />
+            </div>
+            <div class="chip-row" id="tutDayFilter">
+              <button class="chip active" data-day="todos" type="button">Todos</button>
+              <button class="chip" data-day="lunes" type="button">Lunes</button>
+              <button class="chip" data-day="martes" type="button">Martes</button>
+              <button class="chip" data-day="miercoles" type="button">Miércoles</button>
+              <button class="chip" data-day="jueves" type="button">Jueves</button>
+              <button class="chip" data-day="viernes" type="button">Viernes</button>
+            </div>
+          </div>
+          <div class="tut-grid reveal" id="tutGrid">
+            <article class="tut-card" data-day="lunes">
+              <div class="tut-card-top">
+                <span class="tut-day-badge">Lunes</span
+                ><span class="tut-mode tut-mode-presencial">Presencial</span>
+              </div>
+              <h3>Cálculo Diferencial</h3>
+              <p class="tut-teacher">Prof. Laura Gómez</p>
+              <div class="tut-meta">
+                <span
+                  ><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <path d="M12 7v5l3 3"></path></svg
+                  >2:00 p. m. – 4:00 p. m.</span
+                >
+                <span
+                  ><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z"></path>
+                    <circle cx="12" cy="10" r="3"></circle></svg
+                  >Sala B203</span
+                >
+              </div>
+            </article>
+            <article class="tut-card" data-day="martes">
+              <div class="tut-card-top">
+                <span class="tut-day-badge">Martes</span
+                ><span class="tut-mode tut-mode-presencial">Presencial</span>
+              </div>
+              <h3>Programación I</h3>
+              <p class="tut-teacher">Prof. Andrés Rico</p>
+              <div class="tut-meta">
+                <span
+                  ><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <path d="M12 7v5l3 3"></path></svg
+                  >10:00 a. m. – 12:00 p. m.</span
+                >
+                <span
+                  ><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z"></path>
+                    <circle cx="12" cy="10" r="3"></circle></svg
+                  >Laboratorio de Sistemas 2</span
+                >
+              </div>
+            </article>
+            <article class="tut-card" data-day="miercoles">
+              <div class="tut-card-top">
+                <span class="tut-day-badge">Miércoles</span
+                ><span class="tut-mode tut-mode-presencial">Presencial</span>
+              </div>
+              <h3>Anatomía Humana</h3>
+              <p class="tut-teacher">Prof. Camila Torres</p>
+              <div class="tut-meta">
+                <span
+                  ><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <path d="M12 7v5l3 3"></path></svg
+                  >8:00 a. m. – 10:00 a. m.</span
+                >
+                <span
+                  ><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z"></path>
+                    <circle cx="12" cy="10" r="3"></circle></svg
+                  >Laboratorio de Ciencias de la Salud</span
+                >
+              </div>
+            </article>
+            <article class="tut-card" data-day="jueves">
+              <div class="tut-card-top">
+                <span class="tut-day-badge">Jueves</span
+                ><span class="tut-mode tut-mode-virtual">Virtual</span>
+              </div>
+              <h3>Contabilidad Financiera</h3>
+              <p class="tut-teacher">Prof. Julián Peña</p>
+              <div class="tut-meta">
+                <span
+                  ><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <path d="M12 7v5l3 3"></path></svg
+                  >3:00 p. m. – 5:00 p. m.</span
+                >
+                <span
+                  ><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+                    <rect height="16" rx="2" width="20" x="2" y="4"></rect>
+                    <path d="m22 7-10 6L2 7"></path></svg
+                  >Enlace por Microsoft Teams</span
+                >
+              </div>
+              <a class="tut-link" href="#">Unirse a la videollamada</a>
+            </article>
+            <article class="tut-card" data-day="viernes">
+              <div class="tut-card-top">
+                <span class="tut-day-badge">Viernes</span
+                ><span class="tut-mode tut-mode-presencial">Presencial</span>
+              </div>
+              <h3>Derecho Constitucional</h3>
+              <p class="tut-teacher">Prof. Mónica Duarte</p>
+              <div class="tut-meta">
+                <span
+                  ><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <path d="M12 7v5l3 3"></path></svg
+                  >9:00 a. m. – 11:00 a. m.</span
+                >
+                <span
+                  ><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z"></path>
+                    <circle cx="12" cy="10" r="3"></circle></svg
+                  >Sala A301</span
+                >
+              </div>
+            </article>
+            <article class="tut-card" data-day="lunes">
+              <div class="tut-card-top">
+                <span class="tut-day-badge">Lunes</span
+                ><span class="tut-mode tut-mode-presencial">Presencial</span>
+              </div>
+              <h3>Estructuras de Datos</h3>
+              <p class="tut-teacher">Prof. Andrés Rico</p>
+              <div class="tut-meta">
+                <span
+                  ><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <path d="M12 7v5l3 3"></path></svg
+                  >4:00 p. m. – 6:00 p. m.</span
+                >
+                <span
+                  ><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z"></path>
+                    <circle cx="12" cy="10" r="3"></circle></svg
+                  >Laboratorio de Sistemas 1</span
+                >
+              </div>
+            </article>
+            <article class="tut-card" data-day="martes">
+              <div class="tut-card-top">
+                <span class="tut-day-badge">Martes</span
+                ><span class="tut-mode tut-mode-presencial">Presencial</span>
+              </div>
+              <h3>Microbiología</h3>
+              <p class="tut-teacher">Prof. Diana Salcedo</p>
+              <div class="tut-meta">
+                <span
+                  ><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <path d="M12 7v5l3 3"></path></svg
+                  >2:00 p. m. – 4:00 p. m.</span
+                >
+                <span
+                  ><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z"></path>
+                    <circle cx="12" cy="10" r="3"></circle></svg
+                  >Laboratorio de Biológicas</span
+                >
+              </div>
+            </article>
+            <article class="tut-card" data-day="miercoles">
+              <div class="tut-card-top">
+                <span class="tut-day-badge">Miércoles</span
+                ><span class="tut-mode tut-mode-virtual">Virtual</span>
+              </div>
+              <h3>Macroeconomía</h3>
+              <p class="tut-teacher">Prof. Felipe Nieto</p>
+              <div class="tut-meta">
+                <span
+                  ><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <path d="M12 7v5l3 3"></path></svg
+                  >1:00 p. m. – 3:00 p. m.</span
+                >
+                <span
+                  ><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+                    <rect height="16" rx="2" width="20" x="2" y="4"></rect>
+                    <path d="m22 7-10 6L2 7"></path></svg
+                  >Enlace por Google Meet</span
+                >
+              </div>
+              <a class="tut-link" href="#">Unirse a la videollamada</a>
+            </article>
+            <article class="tut-card" data-day="jueves">
+              <div class="tut-card-top">
+                <span class="tut-day-badge">Jueves</span
+                ><span class="tut-mode tut-mode-presencial">Presencial</span>
+              </div>
+              <h3>Redacción y Argumentación Jurídica</h3>
+              <p class="tut-teacher">Prof. Sara Beltrán</p>
+              <div class="tut-meta">
+                <span
+                  ><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <path d="M12 7v5l3 3"></path></svg
+                  >10:00 a. m. – 12:00 p. m.</span
+                >
+                <span
+                  ><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z"></path>
+                    <circle cx="12" cy="10" r="3"></circle></svg
+                  >Sala A210</span
+                >
+              </div>
+            </article>
+            <article class="tut-card" data-day="viernes">
+              <div class="tut-card-top">
+                <span class="tut-day-badge">Viernes</span
+                ><span class="tut-mode tut-mode-presencial">Presencial</span>
+              </div>
+              <h3>Ecuaciones Diferenciales</h3>
+              <p class="tut-teacher">Prof. Laura Gómez</p>
+              <div class="tut-meta">
+                <span
+                  ><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <path d="M12 7v5l3 3"></path></svg
+                  >2:00 p. m. – 4:00 p. m.</span
+                >
+                <span
+                  ><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z"></path>
+                    <circle cx="12" cy="10" r="3"></circle></svg
+                  >Sala B201</span
+                >
+              </div>
+            </article>
+          </div>
+          <div class="catalog-empty" id="tutEmpty">
+            <svg fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24">
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="21" x2="16.65" y1="21" y2="16.65"></line>
+            </svg>
+            <p>
+              No encontramos tutorías que coincidan con tu búsqueda.<br />Prueba con otra materia,
+              docente o día.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section class="section section-alt" id="horarios">
+        <div class="wrap">
+          <div class="hours-wrap">
+            <div class="reveal">
+              <span class="eyebrow">Atención al público</span>
+              <h2 style="margin-top: 10px; font-size: clamp(1.6rem, 3vw, 2.1rem)">Horarios</h2>
+              <table class="hours-table">
+                <tr>
+                  <td>Lunes a viernes</td>
+                  <td>7:00 a. m. – 8:00 p. m.</td>
+                </tr>
+                <tr>
+                  <td>Sábados</td>
+                  <td>8:00 a. m. – 1:00 p. m.</td>
+                </tr>
+                <tr>
+                  <td>Domingos y festivos</td>
+                  <td>Cerrado</td>
+                </tr>
+              </table>
+              <p class="hours-note">
+                Durante semanas de exámenes el horario se extiende hasta las 10:00 p. m. de lunes a
+                viernes. Consulta el calendario académico para fechas exactas.
+              </p>
+            </div>
+            <form class="suggest-form reveal" id="suggestForm">
+              <span class="eyebrow">Buzón de sugerencias</span>
+              <h3 style="margin-top: 8px">¿No encontraste lo que buscabas?</h3>
+              <p>Cuéntanos qué libro físico necesitas y evaluamos incluirlo en la colección.</p>
+              <div class="form-row">
+                <div class="field">
+                  <label for="sgNombre">Nombre</label
+                  ><input id="sgNombre" required="" type="text" />
+                </div>
+                <div class="field">
+                  <label for="sgCorreo">Correo institucional</label
+                  ><input id="sgCorreo" required="" type="email" />
+                </div>
+              </div>
+              <div class="form-row full">
+                <div class="field">
+                  <label for="sgTitulo">Título sugerido</label
+                  ><input id="sgTitulo" required="" type="text" />
+                </div>
+              </div>
+              <div class="form-row full">
+                <div class="field">
+                  <label for="sgMensaje">Comentario (opcional)</label
+                  ><textarea id="sgMensaje"></textarea>
+                </div>
+              </div>
+              <button class="submit-btn" type="submit">Enviar sugerencia</button>
+              <p class="form-msg" id="formMsg"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" id="contacto">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div class="footer-brand reveal">
+            <img
+              class="footer-university-logo"
+              src="img/logo-unitropico-transparente.png"
+              alt="Logo de la Universidad Internacional del Trópico Americano"
+              decoding="async"
+              height="400"
+              loading="lazy"
+              width="600"
+            />
+            <p>
+              La Biblioteca de Unitropico acompaña a estudiantes, docentes e investigadores de la
+              Orinoquía colombiana en la construcción de conocimiento.
+            </p>
+            <div aria-label="Redes sociales oficiales de Unitropico" class="social-row">
+              <a
+                aria-label="Facebook oficial de Unitropico"
+                href="https://www.facebook.com/unitropico.edu.co/"
+                rel="noopener noreferrer"
+                target="_blank"
+                title="Facebook"
+                ><svg fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24">
+                  <path
+                    d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3Z"
+                  ></path></svg
+              ></a>
+              <a
+                aria-label="Instagram oficial de Unitropico"
+                href="https://www.instagram.com/unitropicooficial/"
+                rel="noopener noreferrer"
+                target="_blank"
+                title="Instagram"
+                ><svg fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24">
+                  <rect height="20" rx="5" width="20" x="2" y="2"></rect>
+                  <circle cx="12" cy="12" r="4"></circle>
+                  <circle cx="17.5" cy="6.5" fill="currentColor" r="1" stroke="none"></circle></svg
+              ></a>
+              <a
+                aria-label="X oficial de Unitropico"
+                href="https://x.com/Unitropico"
+                rel="noopener noreferrer"
+                target="_blank"
+                title="X"
+                ><svg
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-width="1.8"
+                  viewbox="0 0 24 24"
+                >
+                  <path d="m5 4 14 16M19 4 5 20"></path></svg
+              ></a>
+              <a
+                aria-label="YouTube oficial de Unitropico"
+                href="https://www.youtube.com/channel/UCfUDc2juc_RXEXwWiCfN4IA"
+                rel="noopener noreferrer"
+                target="_blank"
+                title="YouTube"
+                ><svg fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24">
+                  <rect height="14" rx="4" width="20" x="2" y="5"></rect>
+                  <polygon
+                    fill="currentColor"
+                    points="10 9 15 12 10 15 10 9"
+                    stroke="none"
+                  ></polygon></svg
+              ></a>
+              <a
+                aria-label="LinkedIn oficial de Unitropico"
+                href="https://www.linkedin.com/in/universidad-internacional-del-tr%C3%B3pico-americano-unitr%C3%B3pico-6702a9230/"
+                rel="noopener noreferrer"
+                target="_blank"
+                title="LinkedIn"
+                ><svg
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.8"
+                  viewbox="0 0 24 24"
+                >
+                  <rect height="18" rx="3" width="18" x="3" y="3"></rect>
+                  <path d="M8 10v7M8 7v.01M12 17v-4a3 3 0 0 1 6 0v4M12 10v7"></path></svg
+              ></a>
+              <a
+                aria-label="TikTok oficial de Unitropico"
+                href="https://www.tiktok.com/@unitropicoinforma"
+                rel="noopener noreferrer"
+                target="_blank"
+                title="TikTok"
+                ><svg
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.8"
+                  viewbox="0 0 24 24"
+                >
+                  <path d="M15 4v11.5a4.5 4.5 0 1 1-4-4.47"></path>
+                  <path d="M15 4c.7 2.4 2.3 4 5 4.5"></path></svg
+              ></a>
+            </div>
+          </div>
+          <div class="footer-col reveal">
+            <h4>Explora</h4>
+            <ul>
+              <li><a href="#catalogo">Catálogo</a></li>
+              <li><a href="#servicios">Servicios</a></li>
+              <li><a href="#como-funciona">Cómo funciona</a></li>
+            </ul>
+          </div>
+          <div class="footer-col reveal">
+            <h4>Horarios</h4>
+            <ul>
+              <li>Lun – Vie: 7:00 a.m. – 8:00 p.m.</li>
+              <li>Sábados: 8:00 a.m. – 1:00 p.m.</li>
+              <li>Domingos: cerrado</li>
+            </ul>
+          </div>
+          <div class="footer-col reveal">
+            <h4>Contacto</h4>
+            <ul class="footer-contact">
+              <li>
+                <svg fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                Carrera 19 No. 39-40 · Yopal, Casanare
+              </li>
+              <li>
+                <svg fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24">
+                  <path
+                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.68 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.32 1.85.55 2.81.68A2 2 0 0 1 22 16.92Z"
+                  ></path>
+                </svg>
+                PBX +57 (601) 9157005 · Atención al ciudadano ext. 100
+              </li>
+              <li>
+                <svg fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24">
+                  <path d="M4 4h16v16H4Z"></path>
+                  <path d="m4 6 8 7 8-7"></path>
+                </svg>
+                Canal institucional: vur@unitropico.edu.co
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span
+            >© 2026 Biblioteca · Universidad Internacional del Trópico Americano (Unitropico)</span
+          >
+          <span>Yopal, Casanare, Colombia</span>
+        </div>
+      </div>
+    </footer>
+
+    <div aria-hidden="true" class="modal-overlay" id="serviceModalOverlay">
+      <div
+        aria-labelledby="serviceModalTitle"
+        aria-modal="true"
+        class="modal-box service-modal-box"
+        role="dialog"
+      >
+        <button
+          aria-label="Cerrar información del servicio"
+          class="modal-close"
+          id="serviceModalClose"
+          type="button"
+        >
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+            <line x1="18" x2="6" y1="6" y2="18"></line>
+            <line x1="6" x2="18" y1="6" y2="18"></line>
+          </svg>
+        </button>
+        <span class="book-tab modal-tab">Servicio bibliotecario</span>
+        <h3 id="serviceModalTitle">Servicio</h3>
+        <p class="service-modal-intro" id="serviceModalIntro"></p>
+        <div id="serviceModalContent"></div>
+        <p class="service-modal-note" id="serviceModalNote"></p>
+        <button class="modal-reserve" id="serviceModalAction" type="button">Entendido</button>
+      </div>
+    </div>
+    <div aria-hidden="true" class="modal-overlay" id="modalOverlay">
+      <div aria-labelledby="modalTitle" aria-modal="true" class="modal-box" role="dialog">
+        <button aria-label="Cerrar" class="modal-close" id="modalClose" type="button">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+            <line x1="18" x2="6" y1="6" y2="18"></line>
+            <line x1="6" x2="18" y1="6" y2="18"></line>
+          </svg>
+        </button>
+        <span class="book-tab modal-tab" id="modalTab">Programa</span>
+        <h3 id="modalTitle">Título del libro</h3>
+        <p class="modal-author" id="modalAuthor">Autor</p>
+        <div class="modal-badges" id="modalBadges"></div>
+        <div class="ficha-grid">
+          <div><span>Autor</span><strong id="modalAuthorFicha">Autor</strong></div>
+          <div><span>Año</span><strong id="modalYear">2024</strong></div>
+          <div><span>Código topográfico</span><strong id="modalCode">000.0 ABC</strong></div>
+          <div><span>ISBN</span><strong id="modalISBN">000-0-00-000000-0</strong></div>
+          <div><span>Facultad</span><strong id="modalCategory">Facultad</strong></div>
+          <div><span>Programa</span><strong id="modalProgram">Programa</strong></div>
+          <div><span>Área</span><strong id="modalArea">Área</strong></div>
+          <div><span>Ubicación física</span><strong id="modalLocation">Estante</strong></div>
+        </div>
+        <div class="copy-box">
+          <div><span>Copias totales</span><strong id="modalTotalCopies">0</strong></div>
+          <div><span>Disponibles</span><strong id="modalAvailableCopies">0</strong></div>
+          <div><span>Prestadas</span><strong id="modalBorrowedCopies">0</strong></div>
+        </div>
+        <p class="modal-synopsis" id="modalSynopsis">Descripción…</p>
+        <p class="modal-status"><span class="status-dot" id="modalStatus">Disponible</span></p>
+        <p class="return-date" id="modalReturnDate"></p>
+        <button class="modal-favorite" id="modalFavorite" type="button" aria-pressed="false">
+          ☆ Guardar en favoritos
+        </button>
+        <button class="modal-digital" id="modalDigital" style="display: none" type="button">
+          <svg
+            fill="none"
+            height="16"
+            stroke="currentColor"
+            stroke-width="2"
+            viewbox="0 0 24 24"
+            width="16"
+          >
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"></path>
+          </svg>
+          Leer libro digital
+        </button>
+        <button class="modal-reserve" id="modalReserve">Solicitar préstamo físico</button>
+      </div>
+    </div>
+
+    <div aria-hidden="true" class="modal-overlay account-overlay" id="accountOverlay">
+      <div
+        aria-labelledby="accountTitle"
+        aria-modal="true"
+        class="modal-box account-modal"
+        role="dialog"
+      >
+        <button
+          aria-label="Cerrar selector de perfil"
+          class="modal-close"
+          id="accountClose"
+          type="button"
+        >
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+            <line x1="18" x2="6" y1="6" y2="18"></line>
+            <line x1="6" x2="18" y1="6" y2="18"></line>
+          </svg>
+        </button>
+        <span class="book-tab modal-tab">Acceso de demostración</span>
+        <h3 id="accountTitle">¿Cómo quieres explorar la biblioteca?</h3>
+        <p class="account-intro">
+          Cambia entre las dos experiencias para probar el flujo completo. No son cuentas reales ni
+          tienen seguridad de producción.
+        </p>
+        <div class="role-grid">
+          <button class="role-card" data-role-switch="student" type="button">
+            <span aria-hidden="true" class="role-icon">E</span
+            ><span
+              ><strong>Estudiante</strong
+              ><small>Busca libros, solicita préstamos y reporta devoluciones.</small></span
+            ><span aria-hidden="true">→</span>
+          </button>
+          <button class="role-card" data-role-switch="admin" type="button">
+            <span aria-hidden="true" class="role-icon">A</span
+            ><span
+              ><strong>Administrativo</strong
+              ><small>Aprueba solicitudes, registra entregas y confirma devoluciones.</small></span
+            ><span aria-hidden="true">→</span>
+          </button>
+        </div>
+        <p class="demo-warning">
+          <strong>Modo local:</strong> cualquiera puede cambiar de perfil y los datos viven
+          únicamente en este navegador. Para uso institucional se requiere autenticación, servidor y
+          base de datos.
+        </p>
+      </div>
+    </div>
+
+    <aside
+      aria-hidden="true"
+      aria-label="Gestión de circulación"
+      class="admin-panel"
+      id="adminPanel"
+    >
+      <div class="admin-panel-head">
+        <div>
+          <span class="eyebrow">Administración · demo local</span>
+          <h2>Circulación bibliotecaria</h2>
+          <p>Controla cada paso antes de afectar el inventario.</p>
+        </div>
+        <button
+          aria-label="Cerrar gestión de circulación"
+          class="personal-panel-close"
+          id="adminPanelClose"
+          type="button"
+        >
+          ×
+        </button>
+      </div>
+      <div class="admin-kpis" id="adminKpis"></div>
+      <div class="admin-queue-head">
+        <div>
+          <h3>Cola de movimientos</h3>
+          <p>Las acciones se habilitan según el estado de cada solicitud.</p>
+        </div>
+        <span id="adminQueueSummary"></span>
+      </div>
+      <div class="admin-queue" id="adminQueue"></div>
+    </aside>
+    <div class="admin-backdrop" id="adminBackdrop"></div>
+
+    <aside
+      aria-hidden="true"
+      aria-label="Mi biblioteca"
+      class="personal-panel"
+      id="miBibliotecaPanel"
+    >
+      <div class="personal-panel-head">
+        <div>
+          <span class="eyebrow">Guardado en este navegador</span>
+          <h2>Mi biblioteca</h2>
+        </div>
+        <button
+          aria-label="Cerrar Mi biblioteca"
+          class="personal-panel-close"
+          id="miBibliotecaClose"
+          type="button"
+        >
+          ×
+        </button>
+      </div>
+      <div class="personal-tabs" role="tablist" aria-label="Secciones de Mi biblioteca">
+        <button
+          class="active"
+          data-personal-tab="favorites"
+          role="tab"
+          aria-selected="true"
+          type="button"
+        >
+          Favoritos <span id="favoriteCount">0</span>
+        </button>
+        <button data-personal-tab="recent" role="tab" aria-selected="false" type="button">
+          Recientes <span id="recentCount">0</span>
+        </button>
+        <button data-personal-tab="settings" role="tab" aria-selected="false" type="button">
+          Datos
+        </button>
+      </div>
+      <div class="personal-content">
+        <section class="personal-tab-panel active" data-personal-panel="favorites">
+          <div class="personal-book-list" id="favoriteList"></div>
+        </section>
+        <section class="personal-tab-panel" data-personal-panel="recent">
+          <div class="personal-book-list" id="recentList"></div>
+        </section>
+        <section class="personal-tab-panel" data-personal-panel="settings">
+          <div class="data-tools">
+            <h3>Respaldo local</h3>
+            <p>
+              Exporta favoritos, circulación, historial, perfil de demostración y progreso de
+              lectura en un archivo JSON.
+            </p>
+            <button id="exportDataBtn" type="button">Exportar mis datos</button>
+            <label class="import-label" for="importDataInput">Importar respaldo</label
+            ><input accept="application/json,.json" id="importDataInput" type="file" />
+            <button class="danger" id="clearLocalDataBtn" type="button">
+              Borrar datos locales
+            </button>
+          </div>
+        </section>
+      </div>
+    </aside>
+    <div class="personal-backdrop" id="personalBackdrop"></div>
+
+    <div class="pdf-overlay" id="pdfOverlay">
+      <div class="pdf-box">
+        <div class="pdf-box-head">
+          <span id="pdfViewerTitle">Título del libro</span>
+          <div class="pdf-box-actions">
+            <span class="pdf-page-indicator" id="pdfPageIndicator">Página 1 de 1</span>
+            <form class="pdf-goto" id="pdfGotoForm">
+              <label for="pdfGotoInput">Ir a página</label>
+              <input
+                aria-label="Ir a la página número"
+                id="pdfGotoInput"
+                inputmode="numeric"
+                min="1"
+                placeholder="#"
+                type="number"
+              />
+            </form>
+            <a href="#" id="pdfDownloadLink" rel="noopener" target="_blank"
+              >Abrir en pestaña nueva</a
+            >
+            <button aria-label="Cerrar visor" class="modal-close" id="pdfClose">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+                <line x1="18" x2="6" y1="6" y2="18"></line>
+                <line x1="6" x2="18" y1="6" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="pdf-book-stage" id="pdfBookStage">
+          <div class="pdf-loading" id="pdfLoading">
+            <div aria-hidden="true" class="pdf-spinner"></div>
+            <p id="pdfLoadingText">Preparando tu libro…</p>
+          </div>
+          <div class="pdf-book-frame" id="pdfBookFrame">
+            <div aria-hidden="true" class="pdf-book" id="pdfBook"></div>
+          </div>
+          <button
+            aria-label="Página anterior"
+            class="pdf-nav pdf-nav-prev"
+            id="pdfPrev"
+            type="button"
+          >
+            <svg fill="none" stroke="currentColor" stroke-width="2.4" viewbox="0 0 24 24">
+              <path d="M15 18l-6-6 6-6"></path>
+            </svg>
+          </button>
+          <button
+            aria-label="Página siguiente"
+            class="pdf-nav pdf-nav-next"
+            id="pdfNext"
+            type="button"
+          >
+            <svg fill="none" stroke="currentColor" stroke-width="2.4" viewbox="0 0 24 24">
+              <path d="M9 18l6-6-6-6"></path>
+            </svg>
+          </button>
+
+          <iframe id="pdfFrame" style="display: none" title="Visor de libro digital"></iframe>
+        </div>
+      </div>
+    </div>
+    <div aria-live="polite" class="toast" id="toast" role="status"></div>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script defer src="js/vendor/page-flip/page-flip.browser.js"></script>
+    <script defer src="js/library-storage.js"></script>
+    <script defer src="js/digital-books.js"></script>
+    <script defer src="js/books.js"></script>
+    <script defer src="js/library-circulation.js"></script>
+    <script defer src="js/pdf-libros-precargados.js"></script>
+    <script defer src="js/pdf-book-viewer.js"></script>
+    <script defer src="js/tutorias.js"></script>
+    <script defer src="js/script.js"></script>
+  </body>
 </html>

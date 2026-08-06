@@ -8,37 +8,52 @@ const vm = require("node:vm");
 
 const projectRoot = path.join(__dirname, "..");
 const storageSource = fs.readFileSync(path.join(projectRoot, "js", "library-storage.js"), "utf8");
-const circulationSource = fs.readFileSync(path.join(projectRoot, "js", "library-circulation.js"), "utf8");
+const circulationSource = fs.readFileSync(
+  path.join(projectRoot, "js", "library-circulation.js"),
+  "utf8",
+);
 
 function createLocalStorage(initialValues) {
   const values = new Map(Object.entries(initialValues || {}));
   return {
-    get length() { return values.size; },
-    getItem(key) { return values.has(key) ? values.get(key) : null; },
-    setItem(key, value) { values.set(key, String(value)); },
-    removeItem(key) { values.delete(key); },
-    key(index) { return Array.from(values.keys())[index] || null; }
+    get length() {
+      return values.size;
+    },
+    getItem(key) {
+      return values.has(key) ? values.get(key) : null;
+    },
+    setItem(key, value) {
+      values.set(key, String(value));
+    },
+    removeItem(key) {
+      values.delete(key);
+    },
+    key(index) {
+      return Array.from(values.keys())[index] || null;
+    },
   };
 }
 
 function createFixture(initialValues) {
   const localStorage = createLocalStorage(initialValues);
   const window = {};
-  const context = vm.createContext({localStorage, window});
+  const context = vm.createContext({ localStorage, window });
   vm.runInContext(storageSource, context);
   vm.runInContext(circulationSource, context);
-  const catalog = [{id: 4, title: "Estructuras de Datos", totalCopies: 3, availableCopies: 2}];
+  const catalog = [{ id: 4, title: "Estructuras de Datos", totalCopies: 3, availableCopies: 2 }];
   const fixedNow = new Date("2026-08-03T14:00:00.000Z");
   const circulation = window.LibraryCirculationCore.create({
     storage: window.LibraryStorage,
     catalog,
-    now: function () { return new Date(fixedNow); }
+    now: function () {
+      return new Date(fixedNow);
+    },
   });
-  return {catalog, circulation, localStorage, storage: window.LibraryStorage};
+  return { catalog, circulation, localStorage, storage: window.LibraryStorage };
 }
 
 test("a student request does not reduce inventory before approval", function () {
-  const {catalog, circulation} = createFixture();
+  const { catalog, circulation } = createFixture();
   const request = circulation.requestLoan(4);
 
   assert.equal(request.status, circulation.status.PENDING);
@@ -46,7 +61,7 @@ test("a student request does not reduce inventory before approval", function () 
 });
 
 test("the complete loan and return flow updates inventory at the verified steps", function () {
-  const {catalog, circulation} = createFixture();
+  const { catalog, circulation } = createFixture();
   const request = circulation.requestLoan(4);
 
   circulation.switchRole("admin");
@@ -70,17 +85,23 @@ test("the complete loan and return flow updates inventory at the verified steps"
 });
 
 test("role restrictions are enforced by the circulation model", function () {
-  const {circulation} = createFixture();
+  const { circulation } = createFixture();
   const request = circulation.requestLoan(4);
 
-  assert.throws(function () { circulation.approve(request.id); }, /administrativo/);
+  assert.throws(function () {
+    circulation.approve(request.id);
+  }, /administrativo/);
   circulation.switchRole("admin");
-  assert.throws(function () { circulation.requestLoan(4); }, /estudiante/);
+  assert.throws(function () {
+    circulation.requestLoan(4);
+  }, /estudiante/);
 });
 
 test("legacy reservations migrate as pending requests without reserving inventory", function () {
-  const legacy = JSON.stringify([{id: 4, createdAt: "2026-07-30T10:00:00.000Z"}]);
-  const {catalog, circulation, localStorage, storage} = createFixture({utrp_reservas_v2: legacy});
+  const legacy = JSON.stringify([{ id: 4, createdAt: "2026-07-30T10:00:00.000Z" }]);
+  const { catalog, circulation, localStorage, storage } = createFixture({
+    utrp_reservas_v2: legacy,
+  });
 
   assert.equal(circulation.migrateLegacyReservations(), 1);
   assert.equal(circulation.list()[0].status, circulation.status.PENDING);

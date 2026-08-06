@@ -18,7 +18,7 @@ window.DIGITAL_BOOKS = [
       digits: 3,
       total: 640,
       width: 938,
-      height: 1235
-    }
-  }
+      height: 1235,
+    },
+  },
 ];

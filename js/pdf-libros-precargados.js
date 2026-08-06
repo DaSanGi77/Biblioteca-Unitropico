@@ -11,6 +11,6 @@ window.LIBROS_PRECARGADOS = window.LIBROS_PRECARGADOS || {};
     digitos: digitalBook.pages.digits || 3,
     totalPaginas: digitalBook.pages.total,
     ancho: digitalBook.pages.width,
-    alto: digitalBook.pages.height
+    alto: digitalBook.pages.height,
   };
 });

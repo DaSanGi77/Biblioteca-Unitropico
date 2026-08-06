@@ -13,10 +13,14 @@ Experiencia web académica para explorar el catálogo, leer copias digitales y d
 - Favoritos, historial, tema, respaldo local y progreso de lectura.
 - Lector digital animado con páginas precargadas y alternativa PDF.js.
 - Alta simplificada de libros digitales desde un único archivo de configuración.
-- Diseño adaptable, modo oscuro, navegación por teclado y movimiento reducido.
+- Diseño fluido desde 320 px hasta 4K y monitores ultrapanorámicos, con ajustes específicos para pantallas de poca altura y orientación horizontal.
+- Modo oscuro, navegación por teclado y movimiento reducido.
 - Identidad visual basada en los colores dominantes del logotipo: verde `#015C57` y dorado `#B5A260`.
 - Enlaces accesibles a las seis redes sociales publicadas por Unitropico: Facebook, Instagram, X, YouTube, LinkedIn y TikTok.
 - Iconografía vectorial unificada para las colecciones académicas y contrastes verificados en los modos claro y oscuro.
+- Barra de perfiles y gestión con contraste AA, foco visible, iconos vectoriales y adaptación a áreas seguras del móvil.
+- Radiografía visual del flujo entre estudiante y personal bibliotecario para explicar la trazabilidad durante una demostración.
+- Búsqueda indexada, un único ciclo de actualización al desplazarse y CSS consolidado para reducir trabajo repetido del navegador.
 
 ## Importante: alcance de esta versión
 
@@ -45,6 +49,9 @@ No se muestran usuarios activos ni cifras institucionales inventadas. Los 24 reg
 
 ```text
 Biblioteca-Unitropico/
+├── .editorconfig
+├── .prettierignore
+├── .prettierrc.json
 ├── index.html
 ├── css/styles.css
 ├── js/
@@ -78,6 +85,14 @@ El sitio no necesita Node.js para funcionar. Si modificas el código, ejecuta:
 
 ```bash
 node --test tests/catalog-data.test.js tests/library-storage.test.js tests/library-circulation.test.js tests/ui-contracts.test.js
+```
+
+La indentación está normalizada a dos espacios. La matriz visual recomendada incluye `320×568`, `390×844`, `812×375`, `1024×600`, `1366×600`, `1440×900`, `1920×1080`, `2560×1440`, `3440×1440` y `3840×2160`.
+
+Para comprobar el formato sin tocar las librerías de terceros:
+
+```bash
+npx prettier@3 --check index.html css/styles.css js/*.js sw.js tests/*.test.js
 ```
 
 ## Guías

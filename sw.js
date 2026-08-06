@@ -1,6 +1,6 @@
 "use strict";
 
-var CACHE_VERSION = "biblioteca-unitropico-v14-visual-fixes";
+var CACHE_VERSION = "biblioteca-unitropico-v18-fluid-layout";
 var STATIC_CACHE = CACHE_VERSION + "-static";
 var PAGES_CACHE = CACHE_VERSION + "-paginas";
 
@@ -16,7 +16,7 @@ var STATIC_ASSETS = [
   "./js/tutorias.js",
   "./js/pdf-libros-precargados.js",
   "./js/pdf-book-viewer.js",
-  "./js/vendor/page-flip/page-flip.browser.js"
+  "./js/vendor/page-flip/page-flip.browser.js",
 ];
 
 self.addEventListener("install", function (event) {
@@ -25,7 +25,7 @@ self.addEventListener("install", function (event) {
       return cache.addAll(STATIC_ASSETS).catch(function () {
         /* si algún asset falla (p.ej. ruta distinta), no se rompe la instalación */
       });
-    })
+    }),
   );
   self.skipWaiting();
 });
@@ -35,10 +35,14 @@ self.addEventListener("activate", function (event) {
     caches.keys().then(function (keys) {
       return Promise.all(
         keys
-          .filter(function (key) { return key.indexOf(CACHE_VERSION) !== 0; })
-          .map(function (key) { return caches.delete(key); })
+          .filter(function (key) {
+            return key.indexOf(CACHE_VERSION) !== 0;
+          })
+          .map(function (key) {
+            return caches.delete(key);
+          }),
       );
-    })
+    }),
   );
   self.clients.claim();
 });
@@ -58,12 +62,16 @@ self.addEventListener("fetch", function (event) {
       caches.open(PAGES_CACHE).then(function (cache) {
         return cache.match(req).then(function (cached) {
           if (cached) return cached;
-          return fetch(req).then(function (res) {
-            if (res && res.status === 200) cache.put(req, res.clone());
-            return res;
-          }).catch(function () { return cached; });
+          return fetch(req)
+            .then(function (res) {
+              if (res && res.status === 200) cache.put(req, res.clone());
+              return res;
+            })
+            .catch(function () {
+              return cached;
+            });
         });
-      })
+      }),
     );
     return;
   }
@@ -72,13 +80,17 @@ self.addEventListener("fetch", function (event) {
     event.respondWith(
       caches.open(STATIC_CACHE).then(function (cache) {
         return cache.match(req).then(function (cached) {
-          var fetchPromise = fetch(req).then(function (res) {
-            if (res && res.status === 200) cache.put(req, res.clone());
-            return res;
-          }).catch(function () { return cached; });
+          var fetchPromise = fetch(req)
+            .then(function (res) {
+              if (res && res.status === 200) cache.put(req, res.clone());
+              return res;
+            })
+            .catch(function () {
+              return cached;
+            });
           return cached || fetchPromise;
         });
-      })
+      }),
     );
   }
 });

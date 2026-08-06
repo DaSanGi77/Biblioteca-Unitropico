@@ -8,7 +8,7 @@
     RETURN_REQUESTED: "return_requested",
     RETURNED: "returned",
     REJECTED: "rejected",
-    CANCELLED: "cancelled"
+    CANCELLED: "cancelled",
   });
 
   var STATUS_LABELS = Object.freeze({
@@ -18,7 +18,7 @@
     return_requested: "Devolución por confirmar",
     returned: "Devuelto",
     rejected: "Solicitud rechazada",
-    cancelled: "Solicitud cancelada"
+    cancelled: "Solicitud cancelada",
   });
 
   var INVENTORY_STATUSES = [STATUS.APPROVED, STATUS.LOANED, STATUS.RETURN_REQUESTED];
@@ -27,13 +27,13 @@
     student: Object.freeze({
       role: "student",
       id: "EST-2026-001",
-      name: "Estudiante de prueba"
+      name: "Estudiante de prueba",
     }),
     admin: Object.freeze({
       role: "admin",
       id: "ADM-BIB-001",
-      name: "Administración de biblioteca"
-    })
+      name: "Administración de biblioteca",
+    }),
   });
 
   function addBusinessDays(date, numberOfDays) {
@@ -52,13 +52,20 @@
   function create(options) {
     var storage = options.storage;
     var catalog = options.catalog || [];
-    var now = typeof options.now === "function" ? options.now : function () { return new Date(); };
+    var now =
+      typeof options.now === "function"
+        ? options.now
+        : function () {
+            return new Date();
+          };
     var circulationKey = storage.keys.circulation;
     var sessionKey = storage.keys.session;
     var legacyReservationsKey = storage.keys.reservations;
 
     function findBook(bookId) {
-      return catalog.find(function (book) { return book.id === bookId; });
+      return catalog.find(function (book) {
+        return book.id === bookId;
+      });
     }
 
     function readRecords() {
@@ -66,7 +73,12 @@
       if (!Array.isArray(records)) return [];
 
       return records.filter(function (record) {
-        return record && typeof record.id === "string" && Number.isInteger(record.bookId) && findBook(record.bookId);
+        return (
+          record &&
+          typeof record.id === "string" &&
+          Number.isInteger(record.bookId) &&
+          findBook(record.bookId)
+        );
       });
     }
 
@@ -92,9 +104,11 @@
 
     function requireRole(role) {
       if (getSession().role !== role) {
-        throw new Error(role === "admin"
-          ? "Esta acción está disponible únicamente en el perfil administrativo."
-          : "Esta acción está disponible únicamente en el perfil estudiante.");
+        throw new Error(
+          role === "admin"
+            ? "Esta acción está disponible únicamente en el perfil administrativo."
+            : "Esta acción está disponible únicamente en el perfil estudiante.",
+        );
       }
     }
 
@@ -111,9 +125,11 @@
     }
 
     function activeRecordForBook(bookId, studentId) {
-      return readRecords().find(function (record) {
-        return record.bookId === bookId && record.studentId === studentId && isOpen(record);
-      }) || null;
+      return (
+        readRecords().find(function (record) {
+          return record.bookId === bookId && record.studentId === studentId && isOpen(record);
+        }) || null
+      );
     }
 
     function requestLoan(bookId) {
@@ -122,7 +138,8 @@
       var book = findBook(bookId);
       if (!book) throw new Error("El libro ya no forma parte del catálogo.");
       if (book.availableCopies <= 0) throw new Error("No hay copias disponibles para solicitar.");
-      if (activeRecordForBook(bookId, session.id)) throw new Error("Ya tienes una solicitud activa para este libro.");
+      if (activeRecordForBook(bookId, session.id))
+        throw new Error("Ya tienes una solicitud activa para este libro.");
 
       var records = readRecords();
       var requestedAt = now().toISOString();
@@ -133,7 +150,7 @@
         studentName: session.name,
         status: STATUS.PENDING,
         requestedAt: requestedAt,
-        updatedAt: requestedAt
+        updatedAt: requestedAt,
       };
       records.push(record);
       saveRecords(records);
@@ -142,7 +159,9 @@
 
     function updateRecord(recordId, transition) {
       var records = readRecords();
-      var index = records.findIndex(function (record) { return record.id === recordId; });
+      var index = records.findIndex(function (record) {
+        return record.id === recordId;
+      });
       if (index === -1) throw new Error("No se encontró la solicitud.");
 
       var original = records[index];
@@ -156,9 +175,11 @@
     function approve(recordId) {
       requireRole("admin");
       return updateRecord(recordId, function (record) {
-        if (record.status !== STATUS.PENDING) throw new Error("Solo se pueden aprobar solicitudes pendientes.");
+        if (record.status !== STATUS.PENDING)
+          throw new Error("Solo se pueden aprobar solicitudes pendientes.");
         var book = findBook(record.bookId);
-        if (!book || book.availableCopies <= 0) throw new Error("Ya no hay copias disponibles para aprobar esta solicitud.");
+        if (!book || book.availableCopies <= 0)
+          throw new Error("Ya no hay copias disponibles para aprobar esta solicitud.");
         book.availableCopies -= 1;
         record.status = STATUS.APPROVED;
         record.approvedAt = now().toISOString();
@@ -170,7 +191,8 @@
     function reject(recordId) {
       requireRole("admin");
       return updateRecord(recordId, function (record) {
-        if (record.status !== STATUS.PENDING) throw new Error("Solo se pueden rechazar solicitudes pendientes.");
+        if (record.status !== STATUS.PENDING)
+          throw new Error("Solo se pueden rechazar solicitudes pendientes.");
         record.status = STATUS.REJECTED;
         record.closedBy = getSession().id;
         return record;
@@ -180,7 +202,8 @@
     function registerCheckout(recordId) {
       requireRole("admin");
       return updateRecord(recordId, function (record) {
-        if (record.status !== STATUS.APPROVED) throw new Error("El préstamo debe estar aprobado antes de registrar la entrega.");
+        if (record.status !== STATUS.APPROVED)
+          throw new Error("El préstamo debe estar aprobado antes de registrar la entrega.");
         var checkoutDate = now();
         record.status = STATUS.LOANED;
         record.loanedAt = checkoutDate.toISOString();
@@ -194,8 +217,10 @@
       requireRole("student");
       var session = getSession();
       return updateRecord(recordId, function (record) {
-        if (record.studentId !== session.id) throw new Error("Este préstamo pertenece a otro estudiante.");
-        if (record.status !== STATUS.LOANED) throw new Error("Solo puedes solicitar la devolución de un préstamo activo.");
+        if (record.studentId !== session.id)
+          throw new Error("Este préstamo pertenece a otro estudiante.");
+        if (record.status !== STATUS.LOANED)
+          throw new Error("Solo puedes solicitar la devolución de un préstamo activo.");
         record.status = STATUS.RETURN_REQUESTED;
         record.returnRequestedAt = now().toISOString();
         return record;
@@ -221,7 +246,8 @@
       requireRole("student");
       var session = getSession();
       return updateRecord(recordId, function (record) {
-        if (record.studentId !== session.id) throw new Error("Esta solicitud pertenece a otro estudiante.");
+        if (record.studentId !== session.id)
+          throw new Error("Esta solicitud pertenece a otro estudiante.");
         if ([STATUS.PENDING, STATUS.APPROVED].indexOf(record.status) === -1) {
           throw new Error("Esta solicitud ya no se puede cancelar.");
         }
@@ -253,7 +279,9 @@
       legacy.forEach(function (reservation) {
         if (!reservation || !Number.isInteger(reservation.id) || !findBook(reservation.id)) return;
         var duplicate = records.some(function (record) {
-          return record.bookId === reservation.id && record.studentId === session.id && isOpen(record);
+          return (
+            record.bookId === reservation.id && record.studentId === session.id && isOpen(record)
+          );
         });
         if (duplicate) return;
         var requestedAt = reservation.createdAt || now().toISOString();
@@ -265,7 +293,7 @@
           status: STATUS.PENDING,
           requestedAt: requestedAt,
           updatedAt: requestedAt,
-          migratedFromReservation: true
+          migratedFromReservation: true,
         });
         migrated += 1;
       });
@@ -292,7 +320,7 @@
       confirmReturn: confirmReturn,
       cancel: cancel,
       applyStoredInventory: applyStoredInventory,
-      migrateLegacyReservations: migrateLegacyReservations
+      migrateLegacyReservations: migrateLegacyReservations,
     });
   }
 
@@ -300,6 +328,6 @@
     create: create,
     status: STATUS,
     statusLabels: STATUS_LABELS,
-    addBusinessDays: addBusinessDays
+    addBusinessDays: addBusinessDays,
   });
 })(window);
